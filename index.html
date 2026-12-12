@@ -33,12 +33,10 @@
     }
     .brand { display: inline-flex; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
     .brand-name { font-size: .95rem; }
-    .opening-quote { --quote-content-width: 90vw; padding: 1rem 5vw 1.1rem; color: var(--paper); background: var(--red); }
+    .opening-quote { padding: 1rem 5vw 1.1rem; color: var(--paper); background: var(--red); }
     .quote-marquee { overflow: hidden; white-space: nowrap; }
-    .quote-track { display: flex; width: max-content; animation: eulogy-marquee 36s ease-in-out infinite alternate; }
-    .quote-track span { display: inline-block; padding-right: clamp(2rem, 5vw, 5rem); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 700; letter-spacing: .025em; line-height: 1.2; }
-    .opening-quote:hover .quote-track, .opening-quote:focus-within .quote-track { animation-play-state: paused; }
-    @keyframes eulogy-marquee { from { transform: translateX(0); } to { transform: translateX(calc(var(--quote-content-width) - 100%)); } }
+    .quote-track { display: flex; gap: clamp(.6rem, 1.2vw, 1rem); width: max-content; will-change: transform; }
+    .quote-track span { flex: 0 0 auto; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 700; letter-spacing: .025em; line-height: 1.2; }
     .quote-banner-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: .7rem; padding-top: .75rem; border-top: 1px solid rgba(245,241,233,.3); }
     .opening-quote cite { color: rgba(245,241,233,.82); font-size: .65rem; font-style: normal; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
     .quote-navigation { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .7rem clamp(1rem, 2.4vw, 2rem); }
@@ -167,7 +165,7 @@
     }
     @media (max-width: 560px) {
       .site-header { padding-inline: 7vw; }
-      .opening-quote { --quote-content-width: 86vw; padding-inline: 7vw; }
+      .opening-quote { padding-inline: 7vw; }
       .quote-banner-bottom { align-items: flex-start; flex-direction: column; gap: .8rem; }
       .opening-quote cite { white-space: normal; }
       .quote-navigation { justify-content: flex-start; gap: .7rem 1.2rem; }
@@ -192,8 +190,8 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
       .quote-marquee { overflow: visible; white-space: normal; }
-      .quote-track { width: auto; flex-wrap: wrap; gap: .35rem 0; animation: none; transform: none; }
-      .quote-track span { padding-right: 1rem; font-size: 1rem; }
+      .quote-track { width: auto; flex-wrap: wrap; gap: .35rem .75rem; transform: none; }
+      .quote-track span { font-size: 1rem; }
     }
   </style>
 </head>
@@ -205,7 +203,7 @@
   <aside class="opening-quote" aria-label="Excerpt from Ossie Davis’s eulogy">
     <div class="quote-marquee"><div class="quote-track">
       <span>“DID YOU EVER TALK TO BROTHER MALCOLM?”</span>
-      <span>“DID YOU EVER TOUCH HIM?”</span>
+      <span>“DID YOU EVER TOUCH HIM, OR HAVE HIM SMILE AT YOU?”</span>
       <span>“DID YOU EVER REALLY LISTEN TO HIM?”</span>
     </div></div>
     <div class="quote-banner-bottom">
@@ -393,6 +391,32 @@
       carousel.querySelector(".gallery-next").addEventListener("click", () => show(active + 1));
       dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
     });
+
+    const quoteTrack = document.querySelector(".quote-track");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (quoteTrack && !prefersReducedMotion) {
+      let offset = 0;
+      let previousTime = 0;
+      const pixelsPerSecond = 105;
+      const moveQuotes = (time) => {
+        if (previousTime) offset += (time - previousTime) * pixelsPerSecond / 1000;
+        previousTime = time;
+
+        const gap = parseFloat(getComputedStyle(quoteTrack).columnGap) || 0;
+        let firstQuote = quoteTrack.firstElementChild;
+        while (firstQuote) {
+          const stride = firstQuote.getBoundingClientRect().width + gap;
+          if (offset < stride) break;
+          quoteTrack.appendChild(firstQuote);
+          offset -= stride;
+          firstQuote = quoteTrack.firstElementChild;
+        }
+
+        quoteTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
+        requestAnimationFrame(moveQuotes);
+      };
+      requestAnimationFrame(moveQuotes);
+    }
   </script>
 </body>
 </html>
