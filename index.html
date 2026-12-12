@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b2b">
+  <meta name="description" content="A first website draft for the Imagining Malcolm project.">
+  <title>Imagining Malcolm — A project in progress</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #111b2b;
+      --paper: #f3efe4;
+      --paper-dark: #e8e2d4;
+      --red: #cf6048;
+      --yellow: #e4be62;
+      --green: #c4d1b2;
+      --muted: #6e716f;
+      --line: rgba(17, 27, 43, .24);
+      font-family: Arial, Helvetica, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    .skip-link { position: absolute; top: -4rem; left: 1rem; z-index: 10; padding: .8rem 1rem; background: var(--paper); }
+    .skip-link:focus { top: 1rem; }
+
+    .topline {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: .75rem 5vw; color: var(--paper); background: var(--ink);
+      font-size: .72rem; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .topline p { margin: 0; }
+    .site-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+      padding: 1.3rem 5vw; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 2.25rem; aspect-ratio: 1; border-radius: 50%;
+      color: var(--paper); background: var(--red); font-family: Georgia, serif; font-size: .9rem; font-style: italic;
+    }
+    .brand-name { font-size: .95rem; }
+    nav { display: flex; flex-wrap: wrap; gap: clamp(1rem, 3vw, 2.5rem); }
+    nav a { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    nav a:hover { color: var(--red); }
+
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(19rem, .88fr); gap: clamp(2rem, 6vw, 6rem);
+      align-items: center; min-height: 610px; padding: clamp(4rem, 9vw, 8rem) 9vw;
+      overflow: hidden;
+    }
+    .eyebrow { margin: 0 0 1.25rem; color: var(--red); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(4rem, 9vw, 8.6rem); font-weight: 400; letter-spacing: -.075em; line-height: .83; }
+    h1 em { color: var(--red); font-weight: 400; }
+    .hero-copy { max-width: 32rem; margin: 2rem 0 0; color: #414750; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.12rem, 1.8vw, 1.45rem); line-height: 1.55; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; padding: .8rem 1.2rem; border: 1px solid var(--ink); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: transform .2s, background .2s, color .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--paper); background: var(--ink); }
+    .button-primary:hover { background: var(--red); border-color: var(--red); }
+    .button-secondary:hover { color: var(--paper); background: var(--ink); }
+
+    .poster {
+      position: relative; min-height: 440px; aspect-ratio: .88; max-width: 500px; justify-self: center; width: 100%;
+      overflow: hidden; color: var(--paper); background: var(--red); isolation: isolate;
+      box-shadow: 15px 15px 0 var(--yellow);
+    }
+    .poster::before, .poster::after { position: absolute; content: ""; pointer-events: none; }
+    .poster::before {
+      z-index: -1; width: 74%; aspect-ratio: 1; top: 12%; right: -12%; border: 1px solid rgba(243,239,228,.7); border-radius: 50%;
+      box-shadow: 0 0 0 1.15rem rgba(243,239,228,.13), 0 0 0 2.3rem rgba(243,239,228,.09), 0 0 0 3.45rem rgba(243,239,228,.07);
+    }
+    .poster::after { z-index: -1; width: 150%; height: 1px; top: 52%; left: -20%; background: rgba(243,239,228,.38); transform: rotate(-35deg); box-shadow: 0 2.2rem rgba(243,239,228,.2), 0 -2.2rem rgba(243,239,228,.2); }
+    .poster-label { position: absolute; top: 1.4rem; left: 1.5rem; font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .poster-type { position: absolute; right: 1.5rem; bottom: 1.6rem; left: 1.5rem; }
+    .poster-type p { max-width: 15ch; margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; letter-spacing: -.07em; line-height: .92; text-transform: uppercase; }
+    .poster-type span { display: block; margin-top: 1.4rem; font-family: Georgia, serif; font-size: 1.1rem; font-style: italic; }
+    .poster-stamp { position: absolute; top: 45%; right: 12%; width: 1.1rem; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); }
+
+    .ticker { display: flex; justify-content: space-between; gap: 2rem; padding: 1rem 9vw; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .ticker span:last-child { color: var(--red); text-align: right; }
+
+    .section { padding: clamp(4rem, 8vw, 7.5rem) 9vw; }
+    .intro { display: grid; grid-template-columns: .72fr 1fr; gap: 4rem; background: var(--paper-dark); }
+    .section-index { margin: .4rem 0 0; color: var(--red); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { max-width: 14ch; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
+    .intro-copy { max-width: 38rem; margin: 1.4rem 0 0; color: #414750; font-size: 1.08rem; line-height: 1.75; }
+    .intro-copy strong { color: var(--ink); }
+
+    .questions-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.4rem; }
+    .questions-head p { max-width: 19rem; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .question-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .question { min-height: 235px; padding: 1.6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .question small { color: var(--red); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .question h3 { max-width: 13ch; margin: 2.4rem 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.45rem, 2.3vw, 2.1rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+    .note { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding: 2rem 2.2rem; color: var(--paper); background: var(--ink); }
+    .note p { margin: 0; }
+    .note .eyebrow { margin-bottom: .6rem; color: var(--yellow); }
+    .note-title { font-family: Georgia, serif; font-size: clamp(1.45rem, 2.6vw, 2.2rem); }
+    .note .button { border-color: var(--paper); color: var(--paper); }
+    .note .button:hover { color: var(--ink); background: var(--paper); }
+
+    footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4rem 5vw; border-top: 1px solid var(--line); font-size: .78rem; }
+    footer p { margin: 0; }
+    footer a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    footer a:hover { color: var(--red); }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: 0; padding-inline: 7vw; }
+      .poster { width: min(100%, 430px); }
+      .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+      .questions-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .topline { font-size: .6rem; }
+      .site-header { align-items: flex-start; flex-direction: column; gap: 1rem; }
+      nav { gap: .75rem 1.2rem; }
+      nav a { font-size: .68rem; }
+      .hero { gap: 3rem; padding-block: 4.5rem; }
+      .poster { min-height: 350px; }
+      .ticker { flex-direction: column; gap: .5rem; padding-inline: 7vw; }
+      .ticker span:last-child { text-align: left; }
+      .section { padding-inline: 7vw; }
+      .question-grid { grid-template-columns: 1fr; }
+      .question { min-height: 160px; }
+      .question h3 { margin-top: 1.2rem; }
+      .note { grid-template-columns: 1fr; }
+      footer { flex-direction: column; padding-inline: 7vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topline"><p>A working draft · 01</p><p>Ideas / memory / possibility</p></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Imagining Malcolm home"><span class="brand-mark" aria-hidden="true">IM</span><span class="brand-name">Imagining Malcolm</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#project">The project</a>
+      <a href="#questions">Questions</a>
+      <a href="#next">Next steps</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">A project in progress</p>
+        <h1 id="hero-title">Imagining<br><em>Malcolm.</em></h1>
+        <p class="hero-copy">A first frame for exploring Malcolm X, the ideas we carry forward, and the questions that keep a legacy in motion.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#project">Enter the project</a>
+          <a class="button button-secondary" href="#questions">See the questions</a>
+        </div>
+      </div>
+      <div class="poster" role="img" aria-label="Abstract red poster with concentric circles and the words What does it mean to imagine a legacy?">
+        <span class="poster-label">Imagining Malcolm · Study 01</span>
+        <span class="poster-stamp" aria-hidden="true"></span>
+        <div class="poster-type"><p>What does it mean to imagine a legacy?</p><span>A question to begin with</span></div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Project themes"><span>An open notebook</span><span>Voice · Image · Legacy</span></div>
+
+    <section class="section intro" id="project" aria-labelledby="project-title">
+      <p class="section-index">The project / 01</p>
+      <div>
+        <h2 id="project-title">Begin with a question.</h2>
+        <p class="intro-copy">This first draft gives <strong>Imagining Malcolm</strong> a place to take shape. It sets out a visual direction and a few guiding questions; the research, images, and writing can grow here as the project develops.</p>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="questions-title">
+      <div class="questions-head">
+        <div><p class="section-index">A place to explore / 02</p><h2 id="questions-title">Three ways in.</h2></div>
+        <p>These prompts are starting points. They can change as your research and ideas come together.</p>
+      </div>
+      <div class="question-grid">
+        <article class="question"><small>Voice</small><h3>What do we hear when we listen closely?</h3></article>
+        <article class="question"><small>Image</small><h3>How does an image shape what we remember?</h3></article>
+        <article class="question"><small>Legacy</small><h3>What does it mean to carry an idea forward?</h3></article>
+      </div>
+    </section>
+
+    <section class="section" id="next" aria-label="Next steps">
+      <div class="note">
+        <div><p class="eyebrow">Draft one</p><p class="note-title">A clear starting place. Room for the real story.</p></div>
+        <a class="button" href="https://github.com/eplasterer/imaginingmalcolmdraft">View the project repository</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>Imagining Malcolm · An evolving project</p><p>First website draft · <a href="#top">Back to the beginning</a></p></footer>
+</body>
+</html>
