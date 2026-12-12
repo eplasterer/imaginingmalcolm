@@ -3,20 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111b2b">
+  <meta name="theme-color" content="#b32632">
   <meta name="description" content="A first website draft for the Imagining Malcolm project.">
   <title>Imagining Malcolm — A project in progress</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #111b2b;
-      --paper: #f3efe4;
-      --paper-dark: #e8e2d4;
-      --red: #cf6048;
-      --yellow: #e4be62;
-      --green: #c4d1b2;
-      --muted: #6e716f;
-      --line: rgba(17, 27, 43, .24);
+      --ink: #171615;
+      --paper: #f5f1e9;
+      --paper-dark: #e8e2d8;
+      --red: #b32632;
+      --sepia: #b7a58d;
+      --muted: #68635d;
+      --line: rgba(23, 22, 21, .24);
       font-family: Arial, Helvetica, sans-serif;
       scroll-behavior: smooth;
     }
@@ -64,22 +63,27 @@
     .button-primary:hover { background: var(--red); border-color: var(--red); }
     .button-secondary:hover { color: var(--paper); background: var(--ink); }
 
-    .poster {
-      position: relative; min-height: 440px; aspect-ratio: .88; max-width: 500px; justify-self: center; width: 100%;
-      overflow: hidden; color: var(--paper); background: var(--red); isolation: isolate;
-      box-shadow: 15px 15px 0 var(--yellow);
+    .gallery {
+      width: 100%; max-width: 500px; justify-self: center; padding: 1.1rem 1.2rem 1rem;
+      color: var(--paper); background: var(--ink); box-shadow: 14px 14px 0 var(--red);
     }
-    .poster::before, .poster::after { position: absolute; content: ""; pointer-events: none; }
-    .poster::before {
-      z-index: -1; width: 74%; aspect-ratio: 1; top: 12%; right: -12%; border: 1px solid rgba(243,239,228,.7); border-radius: 50%;
-      box-shadow: 0 0 0 1.15rem rgba(243,239,228,.13), 0 0 0 2.3rem rgba(243,239,228,.09), 0 0 0 3.45rem rgba(243,239,228,.07);
-    }
-    .poster::after { z-index: -1; width: 150%; height: 1px; top: 52%; left: -20%; background: rgba(243,239,228,.38); transform: rotate(-35deg); box-shadow: 0 2.2rem rgba(243,239,228,.2), 0 -2.2rem rgba(243,239,228,.2); }
-    .poster-label { position: absolute; top: 1.4rem; left: 1.5rem; font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .poster-type { position: absolute; right: 1.5rem; bottom: 1.6rem; left: 1.5rem; }
-    .poster-type p { max-width: 15ch; margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; letter-spacing: -.07em; line-height: .92; text-transform: uppercase; }
-    .poster-type span { display: block; margin-top: 1.4rem; font-family: Georgia, serif; font-size: 1.1rem; font-style: italic; }
-    .poster-stamp { position: absolute; top: 45%; right: 12%; width: 1.1rem; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); }
+    .gallery-heading, .gallery-controls, .gallery-caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .gallery-heading { padding-bottom: .85rem; border-bottom: 1px solid rgba(245,241,233,.32); font-size: .67rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .gallery-count { color: var(--sepia); font-variant-numeric: tabular-nums; }
+    .gallery-stage { position: relative; min-height: 330px; aspect-ratio: .88; margin: 1rem 0 .85rem; }
+    .gallery-slide { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; margin: 0; }
+    .gallery-slide[hidden] { display: none; }
+    .photo-frame { display: grid; min-height: 0; place-items: center; overflow: hidden; background: #262422; }
+    .gallery-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .gallery-caption { min-height: 2.4rem; color: var(--paper); font-size: .78rem; }
+    .gallery-caption a { font-weight: 700; text-decoration-color: var(--red); text-underline-offset: .25em; }
+    .gallery-caption a:hover { color: #fff; text-decoration-color: #fff; }
+    .gallery-controls { padding-top: .75rem; border-top: 1px solid rgba(245,241,233,.32); }
+    .gallery-controls button { min-height: 2.3rem; padding: .45rem .7rem; border: 1px solid rgba(245,241,233,.55); color: var(--paper); background: transparent; font: inherit; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .gallery-controls button:hover, .gallery-controls button:focus-visible { color: var(--ink); background: var(--paper); }
+    .gallery-dots { display: flex; gap: .4rem; }
+    .gallery-dots button { min-width: 2.2rem; padding-inline: .45rem; }
+    .gallery-dots button[aria-current="true"] { border-color: var(--red); background: var(--red); color: var(--paper); }
 
     .ticker { display: flex; justify-content: space-between; gap: 2rem; padding: 1rem 9vw; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .ticker span:last-child { color: var(--red); text-align: right; }
@@ -99,10 +103,21 @@
     .question h3 { max-width: 13ch; margin: 2.4rem 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.45rem, 2.3vw, 2.1rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
     .note { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding: 2rem 2.2rem; color: var(--paper); background: var(--ink); }
     .note p { margin: 0; }
-    .note .eyebrow { margin-bottom: .6rem; color: var(--yellow); }
+    .note .eyebrow { margin-bottom: .6rem; color: var(--sepia); }
     .note-title { font-family: Georgia, serif; font-size: clamp(1.45rem, 2.6vw, 2.2rem); }
     .note .button { border-color: var(--paper); color: var(--paper); }
     .note .button:hover { color: var(--ink); background: var(--paper); }
+
+    .stories { background: var(--paper-dark); }
+    .stories-head { display: grid; grid-template-columns: .72fr 1fr; gap: 4rem; margin-bottom: 2.5rem; }
+    .stories-head h2 { max-width: 16ch; }
+    .story-list { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .story { min-height: 220px; padding: 1.5rem 1.3rem 1.7rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+    .story + .story { padding-left: 1.3rem; border-left: 1px solid var(--line); }
+    .story-kicker { margin: 0 0 2rem; color: var(--red); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .story h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.5rem, 2.4vw, 2.2rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
+    .story p:last-child { max-width: 32rem; color: #45413c; font-size: .98rem; line-height: 1.65; }
+    .story:target { border-top: 4px solid var(--red); padding-top: calc(1.5rem - 4px); }
 
     footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4rem 5vw; border-top: 1px solid var(--line); font-size: .78rem; }
     footer p { margin: 0; }
@@ -111,8 +126,12 @@
 
     @media (max-width: 800px) {
       .hero { grid-template-columns: 1fr; min-height: 0; padding-inline: 7vw; }
-      .poster { width: min(100%, 430px); }
+      .gallery { width: min(100%, 430px); }
       .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+      .stories-head { grid-template-columns: 1fr; gap: 1.5rem; }
+      .story-list { grid-template-columns: 1fr; }
+      .story, .story + .story { min-height: 0; padding: 1.4rem 0; border-left: 0; }
+      .story-kicker { margin-bottom: 1rem; }
       .questions-head { align-items: start; flex-direction: column; }
     }
     @media (max-width: 560px) {
@@ -121,7 +140,10 @@
       nav { gap: .75rem 1.2rem; }
       nav a { font-size: .68rem; }
       .hero { gap: 3rem; padding-block: 4.5rem; }
-      .poster { min-height: 350px; }
+      .gallery { padding: .9rem; }
+      .gallery-stage { min-height: 320px; aspect-ratio: .82; }
+      .gallery-controls { gap: .4rem; }
+      .gallery-controls button { padding-inline: .5rem; font-size: .62rem; }
       .ticker { flex-direction: column; gap: .5rem; padding-inline: 7vw; }
       .ticker span:last-child { text-align: left; }
       .section { padding-inline: 7vw; }
@@ -144,7 +166,7 @@
     <nav aria-label="Main navigation">
       <a href="#project">The project</a>
       <a href="#questions">Questions</a>
-      <a href="#next">Next steps</a>
+      <a href="#stories">Stories</a>
     </nav>
   </header>
 
@@ -159,11 +181,38 @@
           <a class="button button-secondary" href="#questions">See the questions</a>
         </div>
       </div>
-      <div class="poster" role="img" aria-label="Abstract red poster with concentric circles and the words What does it mean to imagine a legacy?">
-        <span class="poster-label">Imagining Malcolm · Study 01</span>
-        <span class="poster-stamp" aria-hidden="true"></span>
-        <div class="poster-type"><p>What does it mean to imagine a legacy?</p><span>A question to begin with</span></div>
-      </div>
+      <section class="gallery" aria-label="Project photo carousel">
+        <div class="gallery-heading"><span>Selected images</span><span class="gallery-count" id="gallery-count" aria-live="polite">01 / 03</span></div>
+        <div class="gallery-stage">
+          <figure class="gallery-slide">
+            <a class="photo-frame" href="#story-01" aria-label="Open the story for the first photograph">
+              <img class="gallery-image" src="malcolmfirstphoto.png" alt="Malcolm X looking through a doorway, with another person and a rifle visible in the foreground.">
+            </a>
+            <figcaption class="gallery-caption"><span>Image 01</span><a href="#story-01">Read the photo note</a></figcaption>
+          </figure>
+          <figure class="gallery-slide" hidden>
+            <a class="photo-frame" href="#story-02" aria-label="Open the story for the second photograph">
+              <img class="gallery-image" src="malcolmsecondphoto.png" alt="Malcolm X holding a newspaper while speaking outdoors.">
+            </a>
+            <figcaption class="gallery-caption"><span>Image 02</span><a href="#story-02">Read the photo note</a></figcaption>
+          </figure>
+          <figure class="gallery-slide" hidden>
+            <a class="photo-frame" href="#story-03" aria-label="Open the story for the third photograph">
+              <img class="gallery-image" src="malcolmthirdphoto.png" alt="Close-up black-and-white portrait of Malcolm X smiling.">
+            </a>
+            <figcaption class="gallery-caption"><span>Image 03</span><a href="#story-03">Read the photo note</a></figcaption>
+          </figure>
+        </div>
+        <div class="gallery-controls" aria-label="Photo carousel controls">
+          <button type="button" id="gallery-prev">Previous</button>
+          <div class="gallery-dots" aria-label="Choose a photo">
+            <button type="button" aria-label="Show photo 1" aria-current="true">01</button>
+            <button type="button" aria-label="Show photo 2" aria-current="false">02</button>
+            <button type="button" aria-label="Show photo 3" aria-current="false">03</button>
+          </div>
+          <button type="button" id="gallery-next">Next</button>
+        </div>
+      </section>
     </section>
 
     <div class="ticker" aria-label="Project themes"><span>An open notebook</span><span>Voice · Image · Legacy</span></div>
@@ -172,7 +221,7 @@
       <p class="section-index">The project / 01</p>
       <div>
         <h2 id="project-title">Begin with a question.</h2>
-        <p class="intro-copy">This first draft gives <strong>Imagining Malcolm</strong> a place to take shape. It sets out a visual direction and a few guiding questions; the research, images, and writing can grow here as the project develops.</p>
+        <p class="intro-copy">This first draft gives <strong>Imagining Malcolm</strong> a place to take shape. It sets out a visual direction, a small photo gallery, and a few guiding questions. Your captions and research can grow here as the project develops.</p>
       </div>
     </section>
 
@@ -188,6 +237,18 @@
       </div>
     </section>
 
+    <section class="section stories" id="stories" aria-labelledby="stories-title">
+      <div class="stories-head">
+        <p class="section-index">Image notes / 03</p>
+        <div><h2 id="stories-title">Follow an image into its story.</h2><p class="intro-copy">Choose a caption in the gallery to jump here. This is where your expanded text can live.</p></div>
+      </div>
+      <div class="story-list">
+        <article class="story" id="story-01"><p class="story-kicker">Image 01 / Expanded section</p><h3>Your title for photo one</h3><p>Add your caption and longer note here.</p></article>
+        <article class="story" id="story-02"><p class="story-kicker">Image 02 / Expanded section</p><h3>Your title for photo two</h3><p>Add your caption and longer note here.</p></article>
+        <article class="story" id="story-03"><p class="story-kicker">Image 03 / Expanded section</p><h3>Your title for photo three</h3><p>Add your caption and longer note here.</p></article>
+      </div>
+    </section>
+
     <section class="section" id="next" aria-label="Next steps">
       <div class="note">
         <div><p class="eyebrow">Draft one</p><p class="note-title">A clear starting place. Room for the real story.</p></div>
@@ -197,5 +258,22 @@
   </main>
 
   <footer><p>Imagining Malcolm · An evolving project</p><p>First website draft · <a href="#top">Back to the beginning</a></p></footer>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".gallery-slide")];
+      const dots = [...document.querySelectorAll(".gallery-dots button")];
+      const count = document.getElementById("gallery-count");
+      let active = 0;
+      const show = (index) => {
+        active = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => { slide.hidden = i !== active; });
+        dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
+        count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      };
+      document.getElementById("gallery-prev").addEventListener("click", () => show(active - 1));
+      document.getElementById("gallery-next").addEventListener("click", () => show(active + 1));
+      dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    })();
+  </script>
 </body>
 </html>
