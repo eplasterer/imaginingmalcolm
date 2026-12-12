@@ -33,12 +33,12 @@
     }
     .brand { display: inline-flex; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
     .brand-name { font-size: .95rem; }
-    .opening-quote { padding: 1rem 5vw 1.1rem; color: var(--paper); background: var(--red); }
+    .opening-quote { --quote-content-width: 90vw; padding: 1rem 5vw 1.1rem; color: var(--paper); background: var(--red); }
     .quote-marquee { overflow: hidden; white-space: nowrap; }
-    .quote-track { display: flex; width: max-content; animation: eulogy-marquee 34s linear infinite; }
+    .quote-track { display: flex; width: max-content; animation: eulogy-marquee 36s ease-in-out infinite alternate; }
     .quote-track span { display: inline-block; padding-right: clamp(2rem, 5vw, 5rem); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 700; letter-spacing: .025em; line-height: 1.2; }
     .opening-quote:hover .quote-track, .opening-quote:focus-within .quote-track { animation-play-state: paused; }
-    @keyframes eulogy-marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+    @keyframes eulogy-marquee { from { transform: translateX(0); } to { transform: translateX(calc(var(--quote-content-width) - 100%)); } }
     .quote-banner-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: .7rem; padding-top: .75rem; border-top: 1px solid rgba(245,241,233,.3); }
     .opening-quote cite { color: rgba(245,241,233,.82); font-size: .65rem; font-style: normal; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
     .quote-navigation { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .7rem clamp(1rem, 2.4vw, 2rem); }
@@ -167,7 +167,7 @@
     }
     @media (max-width: 560px) {
       .site-header { padding-inline: 7vw; }
-      .opening-quote { padding-inline: 7vw; }
+      .opening-quote { --quote-content-width: 86vw; padding-inline: 7vw; }
       .quote-banner-bottom { align-items: flex-start; flex-direction: column; gap: .8rem; }
       .opening-quote cite { white-space: normal; }
       .quote-navigation { justify-content: flex-start; gap: .7rem 1.2rem; }
