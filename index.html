@@ -129,6 +129,16 @@
     .story-list { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
     .story { min-height: 220px; padding: 1.5rem 1.3rem 1.7rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
     .story + .story { padding-left: 1.3rem; border-left: 1px solid var(--line); }
+    .story-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+    .story-video { padding: .8rem; color: var(--paper); background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
+    .story-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #262422; }
+    .video-caption { margin: .75rem .2rem .15rem; color: var(--paper); font-size: .75rem; line-height: 1.5; }
+    .story-feature .story-kicker { margin: 0 0 1rem; }
+    .story-feature h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.8rem, 3.2vw, 3rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
+    .story-feature-copy p:not(.story-kicker) { color: #45413c; font-size: .98rem; line-height: 1.7; }
+    .story-feature-copy a { font-weight: 700; text-decoration-color: var(--red); text-underline-offset: .22em; }
+    .story-feature-copy .source-note { font-size: .82rem !important; }
+    .story-feature-copy .source-note a + a { margin-left: .8rem; }
     .story-kicker { margin: 0 0 2rem; color: var(--red); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     .story h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.5rem, 2.4vw, 2.2rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
     .story p:last-child { max-width: 32rem; color: #45413c; font-size: .98rem; line-height: 1.65; }
@@ -146,6 +156,7 @@
       .today-section { grid-template-columns: 1fr; }
       .news-gallery { justify-self: center; }
       .stories-head { grid-template-columns: 1fr; gap: 1.5rem; }
+      .story-feature { grid-template-columns: 1fr; }
       .story-list { grid-template-columns: 1fr; }
       .story, .story + .story { min-height: 0; padding: 1.4rem 0; border-left: 0; }
       .story-kicker { margin-bottom: 1rem; }
@@ -306,12 +317,25 @@
     <section class="section stories" id="stories" aria-labelledby="stories-title">
       <div class="stories-head">
         <p class="section-index">Image notes / 03</p>
-        <div><h2 id="stories-title">Follow an image into its story.</h2><p class="intro-copy">Choose a caption in the gallery to jump here. This is where your expanded text can live.</p></div>
+        <div><h2 id="stories-title">Follow an image into its story.</h2><p class="intro-copy">Choose a photograph in the first gallery to jump to its own expanded section. The first story connects the image to the way Malcolm X was framed on television.</p></div>
       </div>
+      <article class="story-feature" id="story-01" aria-labelledby="story-01-title">
+        <div class="story-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/BsYWD2EqavQ?rel=0" title="The Hate That Hate Produced (1959) — Malcolm X's first television appearance" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="video-caption"><em>The Hate That Hate Produced</em> (1959) · Watch the documentary segment.</p>
+        </div>
+        <div class="story-feature-copy">
+          <p class="story-kicker">Photo 01 · Media framing</p>
+          <h3 id="story-01-title">What this frame asks us to see</h3>
+          <p>While this photograph shows Malcolm X on guard after threats were made against his family, it also reflects the image media coverage often placed in the foreground: a violent, militant demagogue. The photograph captures real vigilance, but by itself it can flatten a complex person and political life into a single threatening pose.</p>
+          <p>A demagogue is a political leader or speaker who wins support by tapping into people’s emotions, fears, and prejudices rather than relying on facts or reasoned arguments.</p>
+          <p>The 1959 documentary <em>The Hate That Hate Produced</em> offers another example of framing. Its introduction called the program a study of “the rise of black racism.” What did that language invite viewers to fear, and what context did it leave out?</p>
+          <p class="source-note"><a href="https://panhandlepbs.org/wgbh/amex/malcolmx/filmmore/pt.html" target="_blank" rel="noopener noreferrer">Read the PBS transcript</a><a href="https://www.youtube.com/watch?v=BsYWD2EqavQ" target="_blank" rel="noopener noreferrer">Open the video on YouTube</a></p>
+        </div>
+      </article>
       <div class="story-list">
-        <article class="story" id="story-01"><p class="story-kicker">Expanded section</p><h3>Your title for photo one</h3><p>Add your caption and longer note here.</p></article>
-        <article class="story" id="story-02"><p class="story-kicker">Expanded section</p><h3>Your title for photo two</h3><p>Add your caption and longer note here.</p></article>
-        <article class="story" id="story-03"><p class="story-kicker">Expanded section</p><h3>Your title for photo three</h3><p>Add your caption and longer note here.</p></article>
+        <article class="story" id="story-02"><p class="story-kicker">Expanded section · Photo 02</p><h3>Your title for photo two</h3><p>Add your caption and longer note here.</p></article>
+        <article class="story" id="story-03"><p class="story-kicker">Expanded section · Photo 03</p><h3>Your title for photo three</h3><p>Add your caption and longer note here.</p></article>
       </div>
     </section>
 
