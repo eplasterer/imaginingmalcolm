@@ -109,12 +109,6 @@
     .intro-copy { max-width: 38rem; margin: 1.4rem 0 0; color: #414750; font-size: 1.08rem; line-height: 1.75; }
     .intro-copy strong { color: var(--ink); }
 
-    .questions-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.4rem; }
-    .questions-head p { max-width: 19rem; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
-    .question-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-    .question { min-height: 235px; padding: 1.6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .question small { color: var(--red); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .question h3 { max-width: 13ch; margin: 2.4rem 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.45rem, 2.3vw, 2.1rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
     .note { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding: 2rem 2.2rem; color: var(--paper); background: var(--ink); }
     .note p { margin: 0; }
     .note .eyebrow { margin-bottom: .6rem; color: var(--sepia); }
@@ -161,7 +155,6 @@
       .story-list { grid-template-columns: 1fr; }
       .story, .story + .story { min-height: 0; padding: 1.4rem 0; border-left: 0; }
       .story-kicker { margin-bottom: 1rem; }
-      .questions-head { align-items: start; flex-direction: column; }
     }
     @media (max-width: 560px) {
       .site-header { padding-inline: 7vw; }
@@ -180,9 +173,6 @@
       .ticker { flex-direction: column; gap: .5rem; padding-inline: 7vw; }
       .ticker span:last-child { text-align: left; }
       .section { padding-inline: 7vw; }
-      .question-grid { grid-template-columns: 1fr; }
-      .question { min-height: 160px; }
-      .question h3 { margin-top: 1.2rem; }
       .note { grid-template-columns: 1fr; }
       .sources ul { grid-template-columns: 1fr; }
       footer { flex-direction: column; padding-inline: 7vw; }
@@ -210,7 +200,6 @@
       <cite>Ossie Davis · Eulogy at Malcolm X’s funeral · February 27, 1965</cite>
       <nav class="quote-navigation" aria-label="Main navigation">
         <a href="#project">The project</a>
-        <a href="#questions">Questions</a>
         <a href="#today">Today</a>
         <a href="#stories">Stories</a>
       </nav>
@@ -225,7 +214,6 @@
         <p class="hero-copy">What can Malcolm X teach us today about division, misrepresentation, and the importance of unity?</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#project">Enter the project</a>
-          <a class="button button-secondary" href="#questions">See the questions</a>
         </div>
       </div>
       <section class="gallery" aria-label="Project photo carousel" data-carousel>
@@ -292,7 +280,7 @@
       </section>
 
       <div class="today-copy">
-        <p class="section-index">Then and now / 04</p>
+        <p class="section-index">Then and now / 03</p>
         <h2 id="today-title">A problem that still exists today.</h2>
         <p class="intro-copy">Malcolm X was often reduced to a threatening image. Today, headlines, clips, and digital feeds still shape how people understand public figures and communities. These stories invite us to ask whose voices are heard, what context travels, and what gets left out.</p>
         <article class="news-story">
@@ -314,25 +302,13 @@
       <p class="section-index">The project / 01</p>
       <div>
         <h2 id="project-title">Begin with a question.</h2>
-        <p class="intro-copy">This first draft gives <strong>Imagining Malcolm</strong> a place to take shape. It sets out a visual direction, a small photo gallery, and a few guiding questions. Your captions and research can grow here as the project develops.</p>
-      </div>
-    </section>
-
-    <section class="section" id="questions" aria-labelledby="questions-title">
-      <div class="questions-head">
-        <div><p class="section-index">A place to explore / 02</p><h2 id="questions-title">Three ways in.</h2></div>
-        <p>These prompts are starting points. They can change as your research and ideas come together.</p>
-      </div>
-      <div class="question-grid">
-        <article class="question"><small>Voice</small><h3>What do we hear when we listen closely?</h3></article>
-        <article class="question"><small>Image</small><h3>How does an image shape what we remember?</h3></article>
-        <article class="question"><small>Legacy</small><h3>What does it mean to carry an idea forward?</h3></article>
+        <p class="intro-copy">This first draft gives <strong>Imagining Malcolm</strong> a place to take shape. It sets out a visual direction, a small photo gallery, and a question to guide the work. Your captions and research can grow here as the project develops.</p>
       </div>
     </section>
 
     <section class="section stories" id="stories" aria-labelledby="stories-title">
       <div class="stories-head">
-        <p class="section-index">Image notes / 03</p>
+        <p class="section-index">Image notes / 02</p>
         <div><h2 id="stories-title">Follow an image into its story.</h2><p class="intro-copy">Choose a photograph in the first gallery to jump to its own expanded section. The first story connects the image to the way Malcolm X was framed on television.</p></div>
       </div>
       <article class="story-feature" id="story-01" aria-labelledby="story-01-title">
@@ -397,7 +373,7 @@
     if (quoteTrack && !prefersReducedMotion) {
       let offset = 0;
       let previousTime = 0;
-      const pixelsPerSecond = 105;
+      const pixelsPerSecond = 72;
       const moveQuotes = (time) => {
         if (previousTime) offset += (time - previousTime) * pixelsPerSecond / 1000;
         previousTime = time;
