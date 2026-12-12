@@ -68,8 +68,9 @@
       color: var(--paper); background: var(--ink); box-shadow: 14px 14px 0 var(--red);
     }
     .gallery-heading, .gallery-controls, .gallery-caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .gallery-heading { padding-bottom: .85rem; border-bottom: 1px solid rgba(245,241,233,.32); font-size: .67rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    .gallery-count { color: var(--sepia); font-variant-numeric: tabular-nums; }
+    .gallery-heading { align-items: flex-start; padding-bottom: .85rem; border-bottom: 1px solid rgba(245,241,233,.32); font-size: .67rem; font-weight: 800; letter-spacing: .14em; line-height: 1.35; text-transform: uppercase; }
+    .gallery-heading > span:first-child { max-width: 34ch; }
+    .gallery-count { flex: 0 0 auto; color: var(--sepia); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .gallery-stage { position: relative; min-height: 330px; aspect-ratio: .88; margin: 1rem 0 .85rem; }
     .gallery-slide { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; margin: 0; }
     .gallery-slide[hidden] { display: none; }
@@ -84,6 +85,20 @@
     .gallery-dots { display: flex; gap: .4rem; }
     .gallery-dots button { min-width: 2.2rem; padding-inline: .45rem; }
     .gallery-dots button[aria-current="true"] { border-color: var(--red); background: var(--red); color: var(--paper); }
+
+    .today-section { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; background: var(--paper-dark); }
+    .news-gallery { max-width: 560px; justify-self: start; }
+    .news-gallery .gallery-stage { min-height: 310px; aspect-ratio: 1.12; }
+    .news-gallery .gallery-image { object-fit: cover; }
+    .today-copy h2 { max-width: 13ch; }
+    .today-copy > .intro-copy { margin-top: 1.4rem; }
+    .news-story { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+    .news-story[hidden] { display: none; }
+    .news-story .story-kicker { margin: 0 0 .8rem; }
+    .news-story h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.45rem, 2.4vw, 2.1rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+    .news-story p:not(.story-kicker) { max-width: 38rem; color: #45413c; font-size: .98rem; line-height: 1.65; }
+    .news-story a { font-weight: 700; text-decoration-color: var(--red); text-underline-offset: .22em; }
+    .news-photo-credit { margin: 0; color: var(--paper); font-size: .68rem; line-height: 1.35; }
 
     .ticker { display: flex; justify-content: space-between; gap: 2rem; padding: 1rem 9vw; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .ticker span:last-child { color: var(--red); text-align: right; }
@@ -128,6 +143,8 @@
       .hero { grid-template-columns: 1fr; min-height: 0; padding-inline: 7vw; }
       .gallery { width: min(100%, 430px); }
       .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+      .today-section { grid-template-columns: 1fr; }
+      .news-gallery { justify-self: center; }
       .stories-head { grid-template-columns: 1fr; gap: 1.5rem; }
       .story-list { grid-template-columns: 1fr; }
       .story, .story + .story { min-height: 0; padding: 1.4rem 0; border-left: 0; }
@@ -141,7 +158,9 @@
       nav a { font-size: .68rem; }
       .hero { gap: 3rem; padding-block: 4.5rem; }
       .gallery { padding: .9rem; }
+      .gallery-heading { gap: .5rem; font-size: .58rem; letter-spacing: .1em; }
       .gallery-stage { min-height: 320px; aspect-ratio: .82; }
+      .news-gallery .gallery-stage { min-height: 270px; aspect-ratio: 1.05; }
       .gallery-controls { gap: .4rem; }
       .gallery-controls button { padding-inline: .5rem; font-size: .62rem; }
       .ticker { flex-direction: column; gap: .5rem; padding-inline: 7vw; }
@@ -166,6 +185,7 @@
     <nav aria-label="Main navigation">
       <a href="#project">The project</a>
       <a href="#questions">Questions</a>
+      <a href="#today">Today</a>
       <a href="#stories">Stories</a>
     </nav>
   </header>
@@ -181,8 +201,8 @@
           <a class="button button-secondary" href="#questions">See the questions</a>
         </div>
       </div>
-      <section class="gallery" aria-label="Project photo carousel">
-        <div class="gallery-heading"><span>Selected images</span><span class="gallery-count" id="gallery-count" aria-live="polite">01 / 03</span></div>
+      <section class="gallery" aria-label="Project photo carousel" data-carousel>
+        <div class="gallery-heading"><span>Malcolm X portrayed by the media as a demagogue</span><span class="gallery-count" aria-live="polite">01 / 03</span></div>
         <div class="gallery-stage">
           <figure class="gallery-slide">
             <a class="photo-frame" href="#story-01" aria-label="Open the story for the first photograph">
@@ -204,18 +224,64 @@
           </figure>
         </div>
         <div class="gallery-controls" aria-label="Photo carousel controls">
-          <button type="button" id="gallery-prev">Previous</button>
+          <button type="button" class="gallery-prev">Previous</button>
           <div class="gallery-dots" aria-label="Choose a photo">
             <button type="button" aria-label="Show photo 1" aria-current="true">01</button>
             <button type="button" aria-label="Show photo 2" aria-current="false">02</button>
             <button type="button" aria-label="Show photo 3" aria-current="false">03</button>
           </div>
-          <button type="button" id="gallery-next">Next</button>
+          <button type="button" class="gallery-next">Next</button>
         </div>
       </section>
     </section>
 
     <div class="ticker" aria-label="Project themes"><span>An open notebook</span><span>Voice · Image · Legacy</span></div>
+
+    <section class="section today-section" id="today" aria-labelledby="today-title" data-carousel>
+      <section class="gallery news-gallery" aria-label="Recent news photo carousel">
+        <div class="gallery-heading"><span>Recent stories / media and public narratives</span><span class="gallery-count" aria-live="polite">01 / 02</span></div>
+        <div class="gallery-stage">
+          <figure class="gallery-slide">
+            <a class="photo-frame" href="https://www.theguardian.com/commentisfree/2026/sep/18/robert-kraft-macklemore-ed-sheeran-tour" target="_blank" rel="noopener noreferrer" aria-label="Read the Guardian opinion column about Robert Kraft, Macklemore, and Ed Sheeran">
+              <img class="gallery-image" src="https://i.guim.co.uk/img/media/e71a28335aa42f027da172c07d07c88e0a45c907/250_0_2500_2000/master/2500.jpg?crop=none&amp;dpr=1&amp;s=none&amp;width=720" alt="Macklemore holding a microphone during a performance.">
+            </a>
+            <figcaption class="gallery-caption"><span class="news-photo-credit">Jack Plunkett / AP</span></figcaption>
+          </figure>
+          <figure class="gallery-slide" hidden>
+            <a class="photo-frame" href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer" aria-label="Read the Guardian report about the Milwaukee mosque attack">
+              <img class="gallery-image" src="https://i.guim.co.uk/img/media/1162950da4872861241ecab6e93bb5d73aee9521/0_0_5349_3566/master/5349.jpg?crop=none&amp;dpr=1&amp;s=none&amp;width=720" alt="Exterior sign at the Milwaukee Islamic Da’wah Center.">
+            </a>
+            <figcaption class="gallery-caption"><span class="news-photo-credit">Brett Johnsen / Zuma Press Wire / Shutterstock</span></figcaption>
+          </figure>
+        </div>
+        <div class="gallery-controls" aria-label="Recent news carousel controls">
+          <button type="button" class="gallery-prev">Previous</button>
+          <div class="gallery-dots" aria-label="Choose a news story">
+            <button type="button" aria-label="Show news story 1" aria-current="true">01</button>
+            <button type="button" aria-label="Show news story 2" aria-current="false">02</button>
+          </div>
+          <button type="button" class="gallery-next">Next</button>
+        </div>
+      </section>
+
+      <div class="today-copy">
+        <p class="section-index">Then and now / 04</p>
+        <h2 id="today-title">A problem that still exists today.</h2>
+        <p class="intro-copy">Malcolm X was often reduced to a threatening image. Today, headlines, clips, and digital feeds still shape how people understand public figures and communities. These stories invite us to ask whose voices are heard, what context travels, and what gets left out.</p>
+        <article class="news-story">
+          <p class="story-kicker">Opinion · The Guardian · 18 September 2026</p>
+          <h3>Who gets to speak?</h3>
+          <p>Arwa Mahdawi argues that pressure to remove Macklemore from Ed Sheeran’s tour amplified a debate about pro-Palestinian advocacy and political speech.</p>
+          <a href="https://www.theguardian.com/commentisfree/2026/sep/18/robert-kraft-macklemore-ed-sheeran-tour" target="_blank" rel="noopener noreferrer">Read the Guardian opinion column</a>
+        </article>
+        <article class="news-story" hidden>
+          <p class="story-kicker">News · The Guardian · 12 December 2026</p>
+          <h3>Reporting a targeted attack on a Milwaukee mosque</h3>
+          <p>The report describes the attack on the Islamic Da’wah Center and discusses a video that appeared online. It raises questions about how digital platforms circulate violent events and how reporting can keep the people harmed in view.</p>
+          <a href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer">Read the Guardian report</a>
+        </article>
+      </div>
+    </section>
 
     <section class="section intro" id="project" aria-labelledby="project-title">
       <p class="section-index">The project / 01</p>
@@ -259,21 +325,23 @@
 
   <footer><p>Imagining Malcolm · An evolving project</p><p>First website draft · <a href="#top">Back to the beginning</a></p></footer>
   <script>
-    (() => {
-      const slides = [...document.querySelectorAll(".gallery-slide")];
-      const dots = [...document.querySelectorAll(".gallery-dots button")];
-      const count = document.getElementById("gallery-count");
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const slides = [...carousel.querySelectorAll(".gallery-slide")];
+      const dots = [...carousel.querySelectorAll(".gallery-dots button")];
+      const stories = [...carousel.querySelectorAll(".news-story")];
+      const count = carousel.querySelector(".gallery-count");
       let active = 0;
       const show = (index) => {
         active = (index + slides.length) % slides.length;
         slides.forEach((slide, i) => { slide.hidden = i !== active; });
+        stories.forEach((story, i) => { story.hidden = i !== active; });
         dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
         count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
       };
-      document.getElementById("gallery-prev").addEventListener("click", () => show(active - 1));
-      document.getElementById("gallery-next").addEventListener("click", () => show(active + 1));
+      carousel.querySelector(".gallery-prev").addEventListener("click", () => show(active - 1));
+      carousel.querySelector(".gallery-next").addEventListener("click", () => show(active + 1));
       dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
-    })();
+    });
   </script>
 </body>
 </html>
