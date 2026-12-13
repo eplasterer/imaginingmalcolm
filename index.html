@@ -99,13 +99,6 @@
     .intro-copy { max-width: 38rem; margin: 1.4rem 0 0; color: #414750; font-size: 1.08rem; line-height: 1.75; }
     .intro-copy strong { color: var(--ink); }
 
-    .note { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding: 2rem 2.2rem; color: var(--paper); background: var(--ink); }
-    .note p { margin: 0; }
-    .note .eyebrow { margin-bottom: .6rem; color: var(--sepia); }
-    .note-title { font-family: Georgia, serif; font-size: clamp(1.45rem, 2.6vw, 2.2rem); }
-    .note .button { border-color: var(--paper); color: var(--paper); }
-    .note .button:hover { color: var(--ink); background: var(--paper); }
-
     .stories { background: var(--paper-dark); }
     .malcolm-quote-divider { padding: clamp(3.5rem, 8vw, 6rem) 9vw; color: var(--paper); background: var(--ink); text-align: center; }
     .malcolm-quote-divider blockquote { max-width: 48ch; margin: 0 auto; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.7rem, 3.5vw, 3.2rem); line-height: 1.2; }
@@ -155,7 +148,6 @@
       .gallery-controls { gap: .4rem; }
       .gallery-controls button { padding-inline: .5rem; font-size: .62rem; }
       .section { padding-inline: 7vw; }
-      .note { grid-template-columns: 1fr; }
       .sources ul { grid-template-columns: 1fr; }
       footer { flex-direction: column; padding-inline: 7vw; }
     }
@@ -201,19 +193,19 @@
             <a class="photo-frame" href="#story-01" aria-label="Open the story for the first photograph">
               <img class="gallery-image" src="malcolmfirstphoto.png" alt="Malcolm X looking through a doorway, with another person and a rifle visible in the foreground.">
             </a>
-            <figcaption class="gallery-caption"><a href="#story-01">Read the photo note</a></figcaption>
+            <figcaption class="gallery-caption"><a href="#story-01">Read more</a></figcaption>
           </figure>
           <figure class="gallery-slide" data-title="The significance of “TO&nbsp;UNITE” later in Malcolm’s life" hidden>
             <a class="photo-frame" href="#story-02" aria-label="Open the story for the second photograph">
               <img class="gallery-image" src="malcolmsecondphoto.png" alt="Malcolm X holding a newspaper while speaking outdoors.">
             </a>
-            <figcaption class="gallery-caption"><a href="#story-02">Read the photo note</a></figcaption>
+            <figcaption class="gallery-caption"><a href="#story-02">Read more</a></figcaption>
           </figure>
           <figure class="gallery-slide" data-title="What his legacy can teach us" hidden>
             <a class="photo-frame" href="#story-03" aria-label="Open the story for the third photograph">
               <img class="gallery-image" src="malcolmthirdphoto.png" alt="Close-up black-and-white portrait of Malcolm X smiling.">
             </a>
-            <figcaption class="gallery-caption"><a href="#story-03">Read the photo note</a></figcaption>
+            <figcaption class="gallery-caption"><a href="#story-03">Read more</a></figcaption>
           </figure>
         </div>
         <div class="gallery-controls" aria-label="Photo carousel controls">
@@ -317,12 +309,6 @@
       </article>
     </section>
 
-    <section class="section" id="next" aria-label="Next steps">
-      <div class="note">
-        <div><p class="eyebrow">Draft one</p><p class="note-title">A clear starting place. Room for the real story.</p></div>
-        <a class="button" href="https://github.com/eplasterer/imaginingmalcolmdraft">View the project repository</a>
-      </div>
-    </section>
   </main>
 
   <details class="sources">
