@@ -67,8 +67,8 @@
     .gallery-stage { position: relative; min-height: 330px; aspect-ratio: .88; margin: 1rem 0 .85rem; }
     .gallery-slide { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; margin: 0; }
     .gallery-slide[hidden] { display: none; }
-    .photo-frame { display: grid; min-height: 0; place-items: center; overflow: hidden; background: #262422; }
-    .gallery-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .photo-frame { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; background: #262422; }
+    .gallery-image { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
     .gallery-slide:nth-child(1) .gallery-image { object-position: center top; }
     .gallery-slide:nth-child(2) .gallery-image { object-position: center center; }
     .gallery-slide:nth-child(3) .gallery-image { object-position: 38% center; }
