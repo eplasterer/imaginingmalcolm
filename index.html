@@ -27,12 +27,6 @@
     .skip-link { position: absolute; top: -4rem; left: 1rem; z-index: 10; padding: .8rem 1rem; background: var(--paper); }
     .skip-link:focus { top: 1rem; }
 
-    .site-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-      padding: 1.3rem 5vw; border-bottom: 1px solid var(--line);
-    }
-    .brand { display: inline-flex; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
-    .brand-name { font-size: .95rem; }
     .opening-quote { padding: 1rem 5vw 1.1rem; color: var(--paper); background: var(--red); }
     .quote-marquee { overflow: hidden; white-space: nowrap; }
     .quote-track { display: flex; gap: clamp(.6rem, 1.2vw, 1rem); width: max-content; will-change: transform; }
@@ -119,10 +113,11 @@
     .stories { background: var(--paper-dark); }
     .stories-head { display: grid; grid-template-columns: .72fr 1fr; gap: 4rem; margin-bottom: 2.5rem; }
     .stories-head h2 { max-width: 16ch; }
-    .story-list { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-    .story { min-height: 220px; padding: 1.5rem 1.3rem 1.7rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
-    .story + .story { padding-left: 1.3rem; border-left: 1px solid var(--line); }
+    .story-list { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+    .story { min-height: 0; padding: 1.5rem 0 1.7rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+    .story + .story { padding-left: 0; border-left: 0; }
     .story-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+    .story-photo { display: block; width: 100%; height: auto; box-shadow: 10px 10px 0 var(--red); }
     .story-video { padding: .8rem; color: var(--paper); background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
     .story-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #262422; }
     .video-caption { margin: .75rem .2rem .15rem; color: var(--paper); font-size: .75rem; line-height: 1.5; }
@@ -157,7 +152,6 @@
       .story-kicker { margin-bottom: 1rem; }
     }
     @media (max-width: 560px) {
-      .site-header { padding-inline: 7vw; }
       .opening-quote { padding-inline: 7vw; }
       .quote-banner-bottom { align-items: flex-start; flex-direction: column; gap: .8rem; }
       .opening-quote cite { white-space: normal; }
@@ -187,9 +181,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Imagining Malcolm home"><span class="brand-name">Imagining Malcolm</span></a>
-  </header>
   <aside class="opening-quote" aria-label="Excerpt from Ossie Davis’s eulogy">
     <div class="quote-marquee"><div class="quote-track">
       <span>“DID YOU EVER TALK TO BROTHER MALCOLM?”</span>
@@ -219,19 +210,19 @@
       <section class="gallery" aria-label="Project photo carousel" data-carousel>
         <div class="gallery-heading"><span>Malcolm X portrayed by the media as a demagogue</span><span class="gallery-count" aria-live="polite">01 / 03</span></div>
         <div class="gallery-stage">
-          <figure class="gallery-slide">
+          <figure class="gallery-slide" data-title="Malcolm X portrayed by the media as a demagogue">
             <a class="photo-frame" href="#story-01" aria-label="Open the story for the first photograph">
               <img class="gallery-image" src="malcolmfirstphoto.png" alt="Malcolm X looking through a doorway, with another person and a rifle visible in the foreground.">
             </a>
             <figcaption class="gallery-caption"><a href="#story-01">Read the photo note</a></figcaption>
           </figure>
-          <figure class="gallery-slide" hidden>
+          <figure class="gallery-slide" data-title="The significance of ‘TO UNITE’ later in Malcolm’s life" hidden>
             <a class="photo-frame" href="#story-02" aria-label="Open the story for the second photograph">
               <img class="gallery-image" src="malcolmsecondphoto.png" alt="Malcolm X holding a newspaper while speaking outdoors.">
             </a>
             <figcaption class="gallery-caption"><a href="#story-02">Read the photo note</a></figcaption>
           </figure>
-          <figure class="gallery-slide" hidden>
+          <figure class="gallery-slide" data-title="Another portrait of Malcolm X" hidden>
             <a class="photo-frame" href="#story-03" aria-label="Open the story for the third photograph">
               <img class="gallery-image" src="malcolmthirdphoto.png" alt="Close-up black-and-white portrait of Malcolm X smiling.">
             </a>
@@ -324,8 +315,17 @@
           <p>The 1959 documentary <em>The Hate That Hate Produced</em> offers another example of framing. Its introduction called the program a study of “the rise of black racism.” What did that language invite viewers to fear, and what context did it leave out?</p>
         </div>
       </article>
+      <article class="story-feature" id="story-02" aria-labelledby="story-02-title">
+        <div class="story-feature-image">
+          <img class="story-photo" src="malcolmphoto4.png" alt="Black-and-white portrait of Malcolm X beside text about light, understanding, love, patience, and unity.">
+        </div>
+        <div class="story-feature-copy">
+          <p class="story-kicker">Photo 02 · Unity</p>
+          <h3 id="story-02-title">The significance of “TO UNITE” later in Malcolm’s life</h3>
+          <p>This image points to a theme in Malcolm X’s later life: the work of understanding and unity. Use this space to add the history, sources, and reflections that explain what “TO UNITE” meant in context and how it connects to your project.</p>
+        </div>
+      </article>
       <div class="story-list">
-        <article class="story" id="story-02"><p class="story-kicker">Expanded section · Photo 02</p><h3>Your title for photo two</h3><p>Add your caption and longer note here.</p></article>
         <article class="story" id="story-03"><p class="story-kicker">Expanded section · Photo 03</p><h3>Your title for photo three</h3><p>Add your caption and longer note here.</p></article>
       </div>
     </section>
@@ -355,11 +355,13 @@
       const dots = [...carousel.querySelectorAll(".gallery-dots button")];
       const stories = [...carousel.querySelectorAll(".news-story")];
       const count = carousel.querySelector(".gallery-count");
+      const heading = carousel.querySelector(".gallery-heading > span:first-child");
       let active = 0;
       const show = (index) => {
         active = (index + slides.length) % slides.length;
         slides.forEach((slide, i) => { slide.hidden = i !== active; });
         stories.forEach((story, i) => { story.hidden = i !== active; });
+        if (heading && slides[active].dataset.title) heading.textContent = slides[active].dataset.title;
         dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
         count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
       };
