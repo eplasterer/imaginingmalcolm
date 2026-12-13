@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#b32632">
   <meta name="description" content="A first website draft for the Imagining Malcolm project.">
-  <title>Imagining Malcolm — A project in progress</title>
+  <title>Imagining Malcolm — Beyond the Narrative</title>
   <style>
     :root {
       color-scheme: light;
@@ -93,9 +93,6 @@
     .news-story a { font-weight: 700; text-decoration-color: var(--red); text-underline-offset: .22em; }
     .news-photo-credit { margin: 0; color: var(--paper); font-size: .68rem; line-height: 1.35; }
 
-    .ticker { display: flex; justify-content: space-between; gap: 2rem; padding: 1rem 9vw; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .ticker span:last-child { color: var(--red); text-align: right; }
-
     .section { padding: clamp(4rem, 8vw, 7.5rem) 9vw; }
     .section-index { margin: .4rem 0 0; color: var(--red); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     h2 { max-width: 14ch; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
@@ -114,11 +111,9 @@
     .malcolm-quote-divider blockquote { max-width: 48ch; margin: 0 auto; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.7rem, 3.5vw, 3.2rem); line-height: 1.2; }
     .malcolm-quote-divider blockquote p { margin: 0; }
     .malcolm-quote-divider cite { display: block; margin-top: 1.4rem; color: var(--sepia); font-family: Arial, Helvetica, sans-serif; font-size: .72rem; font-style: normal; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    .story-list { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
-    .story { min-height: 0; padding: 1.5rem 0 1.7rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
-    .story + .story { padding-left: 0; border-left: 0; }
     .story-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
-    .story-photo { display: block; width: 100%; height: auto; box-shadow: 10px 10px 0 var(--red); }
+    .story-feature-image { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
+    .story-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
     .story-video { padding: .8rem; color: var(--paper); background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
     .story-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #262422; }
     .video-caption { margin: .75rem .2rem .15rem; color: var(--paper); font-size: .75rem; line-height: 1.5; }
@@ -126,9 +121,7 @@
     .story-feature h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.8rem, 3.2vw, 3rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
     .story-feature-copy p:not(.story-kicker) { color: #45413c; font-size: .98rem; line-height: 1.7; }
     .story-kicker { margin: 0 0 2rem; color: var(--red); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-    .story h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.5rem, 2.4vw, 2.2rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
-    .story p:last-child { max-width: 32rem; color: #45413c; font-size: .98rem; line-height: 1.65; }
-    .story:target { border-top: 4px solid var(--red); padding-top: calc(1.5rem - 4px); }
+    .nowrap { white-space: nowrap; }
 
     footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4rem 5vw; border-top: 1px solid var(--line); font-size: .78rem; }
     footer p { margin: 0; }
@@ -146,8 +139,6 @@
       .today-section { grid-template-columns: 1fr; }
       .news-gallery { justify-self: center; }
       .story-feature { grid-template-columns: 1fr; }
-      .story-list { grid-template-columns: 1fr; }
-      .story, .story + .story { min-height: 0; padding: 1.4rem 0; border-left: 0; }
       .story-kicker { margin-bottom: 1rem; }
     }
     @media (max-width: 560px) {
@@ -163,8 +154,6 @@
       .news-gallery .gallery-stage { min-height: 270px; aspect-ratio: 1.05; }
       .gallery-controls { gap: .4rem; }
       .gallery-controls button { padding-inline: .5rem; font-size: .62rem; }
-      .ticker { flex-direction: column; gap: .5rem; padding-inline: 7vw; }
-      .ticker span:last-child { text-align: left; }
       .section { padding-inline: 7vw; }
       .note { grid-template-columns: 1fr; }
       .sources ul { grid-template-columns: 1fr; }
@@ -199,7 +188,6 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">A project in progress</p>
         <h1 id="hero-title">Beyond the<br><em>Narrative.</em></h1>
         <p class="hero-copy">What can Malcolm X teach us today about division, misrepresentation, and the importance of unity?</p>
         <div class="hero-actions">
@@ -215,13 +203,13 @@
             </a>
             <figcaption class="gallery-caption"><a href="#story-01">Read the photo note</a></figcaption>
           </figure>
-          <figure class="gallery-slide" data-title="The significance of ‘TO UNITE’ later in Malcolm’s life" hidden>
+          <figure class="gallery-slide" data-title="The significance of “TO&nbsp;UNITE” later in Malcolm’s life" hidden>
             <a class="photo-frame" href="#story-02" aria-label="Open the story for the second photograph">
               <img class="gallery-image" src="malcolmsecondphoto.png" alt="Malcolm X holding a newspaper while speaking outdoors.">
             </a>
             <figcaption class="gallery-caption"><a href="#story-02">Read the photo note</a></figcaption>
           </figure>
-          <figure class="gallery-slide" data-title="Another portrait of Malcolm X" hidden>
+          <figure class="gallery-slide" data-title="What his legacy can teach us" hidden>
             <a class="photo-frame" href="#story-03" aria-label="Open the story for the third photograph">
               <img class="gallery-image" src="malcolmthirdphoto.png" alt="Close-up black-and-white portrait of Malcolm X smiling.">
             </a>
@@ -239,8 +227,6 @@
         </div>
       </section>
     </section>
-
-    <div class="ticker" aria-label="Project themes"><span>An open notebook</span><span>Voice · Image · Legacy</span></div>
 
     <section class="section today-section" id="today" aria-labelledby="today-title" data-carousel>
       <section class="gallery news-gallery" aria-label="Recent news photo carousel">
@@ -290,7 +276,7 @@
 
     <section class="malcolm-quote-divider" aria-label="Malcolm X on the press">
       <blockquote>
-        <p><em>If you're not careful, the newspapers will have you <strong>hating the people who are being oppressed, and loving the people who are doing the oppressing.</strong></em></p>
+        <p><em>If you're not careful, the newspapers will have you hating the people who are being oppressed, and loving the people who are doing the oppressing.</em></p>
         <cite>Malcolm X</cite>
       </blockquote>
     </section>
@@ -315,13 +301,20 @@
         </div>
         <div class="story-feature-copy">
           <p class="story-kicker">Photo 02 · Unity</p>
-          <h3 id="story-02-title">The significance of “TO UNITE” later in Malcolm’s life</h3>
+          <h3 id="story-02-title">The significance of <span class="nowrap">“TO&nbsp;UNITE”</span> later in Malcolm’s life</h3>
           <p>This image points to a theme in Malcolm X’s later life: the work of understanding and unity. Use this space to add the history, sources, and reflections that explain what “TO UNITE” meant in context and how it connects to your project.</p>
         </div>
       </article>
-      <div class="story-list">
-        <article class="story" id="story-03"><p class="story-kicker">Expanded section · Photo 03</p><h3>Your title for photo three</h3><p>Add your caption and longer note here.</p></article>
-      </div>
+      <article class="story-feature" id="story-03" aria-labelledby="story-03-title">
+        <div class="story-feature-image">
+          <img class="story-photo" src="malcolm-legacy-mural.jpg" alt="A large color mural of Malcolm X painted on the side of a neighborhood building.">
+        </div>
+        <div class="story-feature-copy">
+          <p class="story-kicker">Photo 03 · Legacy</p>
+          <h3 id="story-03-title">What his legacy can teach us</h3>
+          <p>Painted across a neighborhood wall, this portrait carries Malcolm X into the present. The mural’s message about education invites us to see his legacy as a call to learn, question injustice, and prepare the next generation. What can his words about learning and the future teach us now?</p>
+        </div>
+      </article>
     </section>
 
     <section class="section" id="next" aria-label="Next steps">
