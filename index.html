@@ -97,7 +97,6 @@
     .ticker span:last-child { color: var(--red); text-align: right; }
 
     .section { padding: clamp(4rem, 8vw, 7.5rem) 9vw; }
-    .intro { display: grid; grid-template-columns: .72fr 1fr; gap: 4rem; background: var(--paper-dark); }
     .section-index { margin: .4rem 0 0; color: var(--red); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     h2 { max-width: 14ch; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
     .intro-copy { max-width: 38rem; margin: 1.4rem 0 0; color: #414750; font-size: 1.08rem; line-height: 1.75; }
@@ -111,8 +110,10 @@
     .note .button:hover { color: var(--ink); background: var(--paper); }
 
     .stories { background: var(--paper-dark); }
-    .stories-head { display: grid; grid-template-columns: .72fr 1fr; gap: 4rem; margin-bottom: 2.5rem; }
-    .stories-head h2 { max-width: 16ch; }
+    .malcolm-quote-divider { padding: clamp(3.5rem, 8vw, 6rem) 9vw; color: var(--paper); background: var(--ink); text-align: center; }
+    .malcolm-quote-divider blockquote { max-width: 48ch; margin: 0 auto; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.7rem, 3.5vw, 3.2rem); line-height: 1.2; }
+    .malcolm-quote-divider blockquote p { margin: 0; }
+    .malcolm-quote-divider cite { display: block; margin-top: 1.4rem; color: var(--sepia); font-family: Arial, Helvetica, sans-serif; font-size: .72rem; font-style: normal; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     .story-list { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
     .story { min-height: 0; padding: 1.5rem 0 1.7rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
     .story + .story { padding-left: 0; border-left: 0; }
@@ -142,10 +143,8 @@
     @media (max-width: 800px) {
       .hero { grid-template-columns: 1fr; min-height: 0; padding-inline: 7vw; }
       .gallery { width: min(100%, 430px); }
-      .intro { grid-template-columns: 1fr; gap: 1.5rem; }
       .today-section { grid-template-columns: 1fr; }
       .news-gallery { justify-self: center; }
-      .stories-head { grid-template-columns: 1fr; gap: 1.5rem; }
       .story-feature { grid-template-columns: 1fr; }
       .story-list { grid-template-columns: 1fr; }
       .story, .story + .story { min-height: 0; padding: 1.4rem 0; border-left: 0; }
@@ -190,7 +189,7 @@
     <div class="quote-banner-bottom">
       <cite>Ossie Davis · Eulogy at Malcolm X’s funeral · February 27, 1965</cite>
       <nav class="quote-navigation" aria-label="Main navigation">
-        <a href="#project">The project</a>
+        <a href="#top">The project</a>
         <a href="#today">Today</a>
         <a href="#stories">Stories</a>
       </nav>
@@ -204,7 +203,7 @@
         <h1 id="hero-title">Beyond the<br><em>Narrative.</em></h1>
         <p class="hero-copy">What can Malcolm X teach us today about division, misrepresentation, and the importance of unity?</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#project">Enter the project</a>
+          <a class="button button-primary" href="#stories">Explore the photo stories</a>
         </div>
       </div>
       <section class="gallery" aria-label="Project photo carousel" data-carousel>
@@ -289,19 +288,14 @@
       </div>
     </section>
 
-    <section class="section intro" id="project" aria-labelledby="project-title">
-      <p class="section-index">The project / 01</p>
-      <div>
-        <h2 id="project-title">Begin with a question.</h2>
-        <p class="intro-copy">This first draft gives <strong>Imagining Malcolm</strong> a place to take shape. It sets out a visual direction, a small photo gallery, and a question to guide the work. Your captions and research can grow here as the project develops.</p>
-      </div>
+    <section class="malcolm-quote-divider" aria-label="Malcolm X on the press">
+      <blockquote>
+        <p><em>If you're not careful, the newspapers will have you <strong>hating the people who are being oppressed, and loving the people who are doing the oppressing.</strong></em></p>
+        <cite>Malcolm X</cite>
+      </blockquote>
     </section>
 
-    <section class="section stories" id="stories" aria-labelledby="stories-title">
-      <div class="stories-head">
-        <p class="section-index">Image notes / 02</p>
-        <div><h2 id="stories-title">Follow an image into its story.</h2><p class="intro-copy">Choose a photograph in the first gallery to jump to its own expanded section. The first story connects the image to the way Malcolm X was framed on television.</p></div>
-      </div>
+    <section class="section stories" id="stories" aria-label="Photo stories">
       <article class="story-feature" id="story-01" aria-labelledby="story-01-title">
         <div class="story-video">
           <iframe src="https://www.youtube-nocookie.com/embed/BsYWD2EqavQ?rel=0" title="The Hate That Hate Produced (1959) — Malcolm X's first television appearance" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
