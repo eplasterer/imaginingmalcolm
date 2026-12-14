@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b32632">
+  <meta name="description" content="A project asking what Malcolm X can teach us about division, media framing, and unity today.">
+  <link rel="icon" type="image/png" href="malcolm-back-cutout.png">
+  <title>Imagining Malcolm — What His Story Can Tell Us</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171615;
+      --paper: #f5f1e9;
+      --paper-dark: #e8e2d8;
+      --red: #b32632;
+      --sepia: #b7a58d;
+      --muted: #68635d;
+      --line: rgba(23, 22, 21, .24);
+      font-family: Arial, Helvetica, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    .skip-link { position: absolute; top: -4rem; left: 1rem; z-index: 10; padding: .8rem 1rem; background: var(--paper); }
+    .skip-link:focus { top: 1rem; }
+
+    .opening-quote { padding: 1rem 5vw 1.1rem; color: var(--paper); background: var(--red); }
+    .quote-marquee { overflow: hidden; white-space: nowrap; }
+    .quote-track { display: flex; gap: clamp(.6rem, 1.2vw, 1rem); width: max-content; will-change: transform; }
+    .quote-track span { flex: 0 0 auto; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 700; letter-spacing: .025em; line-height: 1.2; }
+    .quote-banner-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: .7rem; padding-top: .75rem; border-top: 1px solid rgba(245,241,233,.3); }
+    .opening-quote cite { color: rgba(245,241,233,.82); font-size: .65rem; font-style: normal; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    .quote-navigation { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .7rem clamp(1rem, 2.4vw, 2rem); }
+    .quote-navigation a { color: var(--paper); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .quote-navigation a:hover { color: #fff; text-decoration: underline; text-underline-offset: .22em; }
+    nav { display: flex; flex-wrap: wrap; gap: clamp(1rem, 3vw, 2.5rem); }
+    nav a { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    nav a:hover { color: var(--red); }
+
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(19rem, .88fr); gap: clamp(2rem, 6vw, 6rem);
+      align-items: center; min-height: 610px; padding: clamp(4rem, 9vw, 8rem) 9vw;
+      overflow: hidden;
+    }
+    .eyebrow { margin: 0 0 1.25rem; color: var(--red); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(4rem, 9vw, 8.6rem); font-weight: 400; letter-spacing: -.075em; line-height: .83; }
+    h1 em { color: var(--red); font-weight: 400; }
+    .hero-copy { max-width: 32rem; margin: 2rem 0 0; color: #414750; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.12rem, 1.8vw, 1.45rem); line-height: 1.55; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; padding: .8rem 1.2rem; border: 1px solid var(--ink); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: transform .2s, background .2s, color .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--paper); background: var(--ink); }
+    .button-primary:hover { background: var(--red); border-color: var(--red); }
+    .button-secondary:hover { color: var(--paper); background: var(--ink); }
+
+    .gallery {
+      width: 100%; max-width: 500px; justify-self: center; padding: 1.1rem 1.2rem 1rem;
+      color: var(--paper); background: var(--ink); box-shadow: 14px 14px 0 var(--red);
+    }
+    .gallery-heading, .gallery-controls, .gallery-caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .gallery-heading { height: 4.25rem; min-height: 4.25rem; align-items: flex-start; overflow: hidden; padding-bottom: .85rem; border-bottom: 1px solid rgba(245,241,233,.32); font-size: .67rem; font-weight: 800; letter-spacing: .14em; line-height: 1.35; text-transform: uppercase; }
+    .gallery-heading > span:first-child { max-width: 34ch; }
+    .gallery-count { flex: 0 0 auto; color: var(--sepia); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .gallery-stage { position: relative; min-height: 330px; aspect-ratio: .88; margin: 1rem 0 .85rem; }
+    .gallery-slide { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; margin: 0; }
+    .gallery-slide[hidden] { display: none; }
+    .photo-frame { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; background: #262422; }
+    .gallery-image { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
+    .gallery-slide:nth-child(1) .gallery-image { object-position: center top; }
+    .gallery-slide:nth-child(2) .gallery-image { object-position: center center; }
+    .gallery-slide:nth-child(3) .gallery-image { object-position: 38% center; }
+    .gallery-caption { height: 2.4rem; min-height: 2.4rem; overflow: hidden; color: var(--paper); font-size: .78rem; }
+    .gallery-caption a { font-weight: 700; text-decoration-color: var(--red); text-underline-offset: .25em; }
+    .gallery-caption a:hover { color: #fff; text-decoration-color: #fff; }
+    .gallery-controls { padding-top: .75rem; border-top: 1px solid rgba(245,241,233,.32); }
+    .gallery-controls button { min-height: 2.3rem; padding: .45rem .7rem; border: 1px solid rgba(245,241,233,.55); color: var(--paper); background: transparent; font: inherit; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .gallery-controls button:hover, .gallery-controls button:focus-visible { color: var(--ink); background: var(--paper); }
+    .gallery-dots { display: flex; gap: .4rem; }
+    .gallery-dots button { min-width: 2.2rem; padding-inline: .45rem; }
+    .gallery-dots button[aria-current="true"] { border-color: var(--red); background: var(--red); color: var(--paper); }
+
+    .section { padding: clamp(4rem, 8vw, 7.5rem) 9vw; }
+    .section-index { margin: .4rem 0 0; color: var(--red); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { max-width: 14ch; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
+    .hero-title { max-width: 760px; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(4rem, 9vw, 8.6rem); font-weight: 400; letter-spacing: -.075em; line-height: .83; }
+    .hero-title em { color: var(--red); font-weight: 400; }
+    .intro-copy { max-width: 38rem; margin: 1.4rem 0 0; color: #414750; font-size: 1.08rem; line-height: 1.75; }
+    .intro-copy strong { color: var(--ink); }
+
+    .divided-intro { padding: clamp(1.6rem, 3vw, 3rem) 7vw clamp(3.5rem, 7vw, 7rem); background: var(--paper-dark); border-bottom: 1px solid var(--line); }
+    .divided-inner { max-width: 1320px; margin: 0 auto; }
+    .divided-header { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(18rem, .92fr); align-items: center; gap: clamp(1.4rem, 4vw, 4rem); margin-bottom: 2.1rem; }
+    .divided-copy { max-width: 46rem; }
+    .divided-title { max-width: 9ch; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.8rem, 8.5vw, 8.6rem); font-weight: 400; letter-spacing: -.075em; line-height: .82; }
+    .divided-title span { display: block; color: var(--red); }
+    .divided-lead { margin-top: 1.35rem; }
+    .divided-question { max-width: 38rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1.35; }
+    .divided-visual { min-width: 0; margin: 0; }
+    .portrait-panel { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.16; background: radial-gradient(ellipse at 72% 40%, rgba(183,165,141,.13), transparent 42%), linear-gradient(145deg, #080808, #171513 78%); box-shadow: 10px 10px 0 var(--red); }
+    .portrait-panel::before { content: "X"; position: absolute; z-index: 1; top: 42%; left: 0; color: rgba(245,241,233,.1); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(18rem, 30vw, 28rem); font-weight: 700; line-height: .7; transform: translateY(-50%) rotate(-8deg); pointer-events: none; }
+    .malcolm-cutout { position: absolute; z-index: 2; right: -5%; bottom: -8%; height: 112%; width: auto; max-width: 74%; object-fit: contain; object-position: bottom right; filter: drop-shadow(-9px 0 20px rgba(12,11,10,.42)); pointer-events: none; }
+    .news-intro { display: flex; align-items: center; gap: 1rem; margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .news-intro::before { flex: 0 0 3rem; height: 3px; background: var(--red); content: ""; }
+    .news-intro p { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: -.035em; line-height: 1.12; }
+    .headline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .headline-card { min-width: 0; overflow: hidden; color: var(--paper); background: var(--ink); box-shadow: 0 12px 30px rgba(23,22,21,.1); }
+    .headline-visual { position: relative; height: clamp(13rem, 23vw, 18rem); overflow: hidden; background: #302c29; }
+    .headline-visual img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.82); }
+    .headline-card:first-child .headline-visual img { object-position: center 22%; }
+    .headline-credit { position: absolute; right: 0; bottom: 0; max-width: 100%; padding: .35rem .55rem; color: var(--paper); background: rgba(23,22,21,.82); font-size: .58rem; line-height: 1.35; }
+    .headline-poster { display: flex; height: 100%; min-height: inherit; flex-direction: column; justify-content: space-between; padding: clamp(1.2rem, 3vw, 2.2rem); color: var(--paper); background: var(--red); }
+    .headline-poster span { font-size: .63rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .headline-poster strong { max-width: 11ch; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.1rem, 4.5vw, 4.4rem); font-weight: 400; letter-spacing: -.06em; line-height: .9; }
+    .headline-body { display: flex; min-height: 19rem; flex-direction: column; align-items: flex-start; padding: clamp(1.2rem, 2.5vw, 2rem); }
+    .headline-kicker { margin: 0 0 .9rem; color: #d5c4ac; font-size: .62rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .headline-card h2 { max-width: 20ch; color: var(--paper); font-size: clamp(1.55rem, 2.65vw, 2.45rem); line-height: 1.04; }
+    .headline-body > p:not(.headline-kicker) { margin: .9rem 0 0; color: rgba(245,241,233,.86); font-size: .88rem; line-height: 1.65; }
+    .headline-quote { margin: 1rem 0 0; padding-left: .8rem; border-left: 3px solid var(--red); color: var(--paper); font-family: Georgia, 'Times New Roman', serif; font-size: 1.03rem; line-height: 1.4; }
+    .headline-quote cite { display: block; margin-top: .45rem; color: rgba(245,241,233,.66); font-family: Arial, Helvetica, sans-serif; font-size: .65rem; font-style: normal; line-height: 1.45; }
+    .headline-links { display: flex; flex-wrap: wrap; gap: .55rem 1.2rem; margin-top: auto; padding-top: 1rem; }
+    .headline-links a { color: var(--paper); font-size: .7rem; font-weight: 800; text-decoration-color: var(--red); text-underline-offset: .25em; }
+    .headline-links a:hover { color: #fff; text-decoration-color: #fff; }
+    .divided-bridge { margin: clamp(2rem, 5vw, 4rem) auto 0; padding: clamp(1.3rem, 3vw, 2.3rem); border-left: 5px solid var(--red); background: var(--paper); }
+    .divided-bridge p { max-width: 55rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.3; }
+    .divided-bridge a { display: inline-block; margin-top: 1rem; color: var(--ink); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-decoration-color: var(--red); text-underline-offset: .3em; text-transform: uppercase; }
+    .news-outro { margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--line); border-bottom: 0; }
+
+    .stories { background: var(--paper-dark); }
+    .malcolm-quote-divider { padding: clamp(3.5rem, 8vw, 6rem) 9vw; color: var(--paper); background: var(--ink); text-align: center; }
+    .malcolm-quote-divider blockquote { max-width: 48ch; margin: 0 auto; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.7rem, 3.5vw, 3.2rem); line-height: 1.2; }
+    .malcolm-quote-divider blockquote p { margin: 0; }
+    .malcolm-quote-divider cite { display: block; margin-top: 1.4rem; color: var(--sepia); font-family: Arial, Helvetica, sans-serif; font-size: .72rem; font-style: normal; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .quote-journey {
+      position: relative; isolation: isolate; overflow: hidden; padding: clamp(4.5rem, 8vw, 8rem) 9vw;
+      color: var(--paper); background: var(--ink) url("malcolmphoto6.webp") center 48% / cover no-repeat;
+    }
+    .quote-journey::before { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(105deg, rgba(10,9,8,.9), rgba(10,9,8,.76) 58%, rgba(10,9,8,.66)); }
+    .quote-journey-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+    .quote-journey .section-index { color: #d5c4ac; }
+    .quote-journey h2 { max-width: 16ch; color: var(--paper); }
+    .quote-journey .intro-copy { max-width: 44rem; color: rgba(245,241,233,.88); }
+    .quote-path { position: relative; display: grid; gap: 1.5rem; margin: 3.5rem 0 0; padding: 0; list-style: none; }
+    .quote-path::before { content: ""; position: absolute; top: 1.3rem; bottom: 2rem; left: 1.22rem; width: 2px; background: linear-gradient(var(--sepia), var(--red)); }
+    .quote-path li { position: relative; margin-left: clamp(3.5rem, 8vw, 6.5rem); padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid rgba(245,241,233,.3); border-left: 4px solid var(--red); background: rgba(15,14,13,.84); box-shadow: 0 14px 34px rgba(0,0,0,.2); backdrop-filter: blur(4px); }
+    .quote-path li:nth-child(2) { margin-left: clamp(5rem, 14vw, 10rem); }
+    .quote-path li::before { content: ""; position: absolute; top: 1.35rem; left: calc(1.22rem - clamp(3.5rem, 8vw, 6.5rem) - .4rem); width: .8rem; height: .8rem; border: 3px solid var(--paper); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px rgba(179,38,50,.28); }
+    .quote-path li:nth-child(2)::before { left: calc(1.22rem - clamp(5rem, 14vw, 10rem) - .4rem); }
+    .quote-step { margin: 0 0 .85rem; color: #d5c4ac; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .quote-path blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.1rem, 2vw, 1.55rem); line-height: 1.55; }
+    .quote-path cite { display: block; margin-top: 1.1rem; color: rgba(245,241,233,.74); font-family: Arial, Helvetica, sans-serif; font-size: .72rem; font-style: normal; letter-spacing: .04em; }
+    .journey-next { display: inline-block; margin: 2rem 0 0 clamp(3.5rem, 8vw, 6.5rem); color: var(--paper); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-decoration-color: var(--red); text-underline-offset: .35em; text-transform: uppercase; }
+
+    .history-to-today { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(2rem, 4vw, 3.5rem) 9vw; color: var(--paper); background: var(--ink); border-bottom: 8px solid var(--red); }
+    .history-to-today p { max-width: 58rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1.35; }
+    .history-to-today a { flex: 0 0 auto; color: var(--paper); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-decoration-color: var(--red); text-underline-offset: .3em; text-transform: uppercase; }
+    .pew-section { background: var(--paper-dark); }
+    .pew-section h2 { max-width: 18ch; }
+    .pew-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .pew-card { min-height: 250px; padding: clamp(1.3rem, 2.5vw, 2rem); border-top: 4px solid var(--red); background: var(--paper); box-shadow: 0 8px 22px rgba(23,22,21,.08); }
+    .pew-kicker { margin: 0 0 .75rem !important; color: var(--muted) !important; font-size: .62rem !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .pew-value { display: block; margin-bottom: .8rem; color: var(--red); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.4rem, 6vw, 5.6rem); letter-spacing: -.07em; line-height: .9; }
+    .pew-value.is-comparison { font-size: clamp(2.3rem, 4.3vw, 3.8rem); }
+    .pew-card p { margin: 0; color: #34312d; font-size: .98rem; line-height: 1.55; }
+    .pew-card .pew-source { margin-top: 1.1rem; color: var(--muted); font-size: .67rem; line-height: 1.5; }
+    .pew-card a { font-weight: 700; text-underline-offset: .2em; }
+    .pew-note { max-width: 48rem; margin-top: 1.4rem; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .journey-media-quote { max-width: 52rem; margin: 3.2rem auto 0; padding: 1.6rem 1.2rem 0; border-top: 1px solid rgba(245,241,233,.34); color: var(--paper); text-align: center; }
+    .journey-media-quote blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.4; }
+    .journey-media-quote cite { display: block; margin-top: .8rem; color: var(--sepia); font-size: .68rem; font-style: normal; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .unity-section { background: var(--paper); }
+    .unity-heading { max-width: 1320px; margin: 0 auto 2.5rem; }
+    .unity-heading h2 { max-width: 18ch; }
+    .unity-heading .intro-copy { max-width: 54rem; }
+    .unity-mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.8rem, 1.5vw, 1.2rem); max-width: 1320px; margin: 0 auto; }
+    .unity-photo-card { grid-column: span 4; min-width: 0; overflow: hidden; background: var(--paper-dark); }
+    .unity-photo-card figure { margin: 0; }
+    .unity-photo-card img { display: block; width: 100%; aspect-ratio: 1.22; object-fit: cover; background: var(--ink); }
+    .unity-photo-card figcaption { padding: .8rem .9rem 1rem; color: #45413c; font-size: .78rem; line-height: 1.45; }
+    .unity-photo-card figcaption a { color: var(--ink); font-size: .64rem; font-weight: 800; text-decoration-color: var(--red); text-underline-offset: .2em; }
+    .unity-photo-card--campaign img { object-position: center 35%; }
+    .unity-photo-card--portrait img { object-fit: contain; }
+    .unity-photo-card--metric { grid-column: span 7; display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(0, 1.2fr); align-items: stretch; color: var(--paper); background: var(--ink); }
+    .unity-photo-card--metric figure { min-height: 100%; background: #080808; }
+    .unity-photo-card--metric img { width: 100%; height: 100%; min-height: 330px; aspect-ratio: auto; object-fit: contain; object-position: center top; }
+    .unity-metric-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.25rem, 3vw, 2.5rem); }
+    .unity-metric-copy .section-index { margin: 0 0 .7rem; color: #d5c4ac; font-size: .62rem; }
+    .unity-metric-copy strong { display: block; color: #f5f1e9; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.5rem, 7vw, 6.8rem); font-weight: 400; letter-spacing: -.08em; line-height: .9; }
+    .unity-metric-copy p:not(.section-index) { margin: .8rem 0 0; color: rgba(245,241,233,.86); font-size: .9rem; line-height: 1.55; }
+    .unity-metric-copy a { margin-top: 1.1rem; color: var(--paper); font-size: .68rem; font-weight: 800; text-decoration-color: var(--red); text-underline-offset: .25em; }
+    .unity-photo-card--milwaukee { grid-column: span 5; }
+    .unity-photo-card--milwaukee img { height: 100%; min-height: 330px; aspect-ratio: auto; }
+    .unity-voices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; max-width: 1320px; margin: 2rem auto 0; }
+    .unity-voices blockquote { margin: 0; padding: 1.4rem 1.5rem; border-left: 4px solid var(--red); background: var(--paper-dark); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.1rem, 2vw, 1.55rem); line-height: 1.4; }
+    .unity-voices cite { display: block; margin-top: .8rem; color: var(--muted); font-family: Arial, Helvetica, sans-serif; font-size: .67rem; font-style: normal; line-height: 1.5; }
+    .unity-source-note { max-width: 1320px; margin: 1rem auto 0; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+    .unity-source-note a { color: inherit; text-underline-offset: .2em; }
+    .story-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+    .story-feature-image { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
+    .story-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .story-video { padding: .8rem; color: var(--paper); background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
+    .story-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #262422; }
+    .video-caption { margin: .75rem .2rem .15rem; color: var(--paper); font-size: .75rem; line-height: 1.5; }
+    .story-feature .story-kicker { margin: 0 0 1rem; }
+    .story-feature h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.8rem, 3.2vw, 3rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
+    .story-feature-copy p:not(.story-kicker) { color: #45413c; font-size: .98rem; line-height: 1.7; }
+    .story-kicker { margin: 0 0 2rem; color: var(--red); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .nowrap { white-space: nowrap; }
+
+    footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4rem 5vw; border-top: 1px solid var(--line); font-size: .78rem; }
+    footer p { margin: 0; }
+    footer a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    footer a:hover { color: var(--red); }
+    .sources { padding: .9rem 5vw; border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); font-size: .74rem; }
+    .sources summary { width: fit-content; color: var(--ink); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .sources ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; margin: .8rem 0 .2rem; padding-left: 1.1rem; }
+    .sources li { line-height: 1.5; }
+    .sources a { color: inherit; text-underline-offset: .2em; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: 0; padding-inline: 7vw; }
+      .gallery { width: min(100%, 430px); }
+      .divided-header { grid-template-columns: 1fr; align-items: start; }
+      .divided-visual { width: min(100%, 640px); }
+      .pew-grid { grid-template-columns: 1fr; }
+      .pew-card { min-height: 0; }
+      .story-feature { grid-template-columns: 1fr; }
+      .unity-photo-card, .unity-photo-card--metric, .unity-photo-card--milwaukee { grid-column: span 6; }
+      .unity-photo-card--metric { grid-template-columns: minmax(8rem, .85fr) minmax(0, 1.15fr); }
+      .unity-photo-card--milwaukee img { min-height: 0; aspect-ratio: 1.22; }
+      .unity-voices { grid-template-columns: 1fr; }
+      .story-kicker { margin-bottom: 1rem; }
+    }
+    @media (max-width: 560px) {
+      .opening-quote { padding-inline: 7vw; }
+      .quote-banner-bottom { align-items: flex-start; flex-direction: column; gap: .8rem; }
+      .opening-quote cite { white-space: normal; }
+      .quote-navigation { justify-content: flex-start; gap: .7rem 1.2rem; }
+      .quote-navigation a { font-size: .68rem; }
+      .hero { gap: 3rem; padding-block: 4.5rem; }
+      .gallery { padding: .9rem; }
+      .gallery-heading { height: 3.65rem; min-height: 3.65rem; gap: .5rem; font-size: .58rem; letter-spacing: .1em; }
+      .gallery-stage { min-height: 320px; aspect-ratio: .82; }
+      .gallery-controls { gap: .4rem; }
+      .gallery-controls button { padding-inline: .5rem; font-size: .62rem; }
+      .divided-title { font-size: clamp(3.3rem, 14vw, 5.8rem); }
+      .portrait-panel { aspect-ratio: 1 / 1; }
+      .malcolm-cutout { right: -7%; bottom: -7%; height: 108%; max-width: 78%; }
+      .news-intro { gap: .75rem; }
+      .news-intro::before { flex-basis: 1.8rem; }
+      .headline-grid { grid-template-columns: 1fr; }
+      .headline-visual { height: min(58vw, 18rem); }
+      .headline-body { min-height: 0; }
+      .headline-links { margin-top: 0; }
+      .section { padding-inline: 7vw; }
+      .quote-journey { padding-inline: 7vw; }
+      .history-to-today { align-items: flex-start; flex-direction: column; gap: 1.2rem; padding-inline: 7vw; }
+      .unity-photo-card, .unity-photo-card--metric, .unity-photo-card--milwaukee { grid-column: 1 / -1; }
+      .unity-photo-card--metric { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+      .unity-photo-card--metric img { min-height: 0; aspect-ratio: 4 / 5; }
+      .unity-photo-card--milwaukee img { min-height: 0; }
+      .quote-path li, .quote-path li:nth-child(2) { margin-left: 3.1rem; }
+      .quote-path::before { left: .75rem; }
+      .quote-path li::before, .quote-path li:nth-child(2)::before { left: -2.75rem; }
+      .journey-next { margin-left: 3.1rem; }
+      .sources ul { grid-template-columns: 1fr; }
+      footer { flex-direction: column; padding-inline: 7vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .quote-marquee { overflow: visible; white-space: normal; }
+      .quote-track { width: auto; flex-wrap: wrap; gap: .35rem .75rem; transform: none; }
+      .quote-track span { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="opening-quote" aria-label="Excerpt from Ossie Davis’s eulogy">
+    <div class="quote-marquee"><div class="quote-track">
+      <span>“DID YOU EVER TALK TO BROTHER MALCOLM?”</span>
+      <span>“DID YOU EVER TOUCH HIM, OR HAVE HIM SMILE AT YOU?”</span>
+      <span>“DID YOU EVER REALLY LISTEN TO HIM?”</span>
+    </div></div>
+    <div class="quote-banner-bottom">
+      <cite>Ossie Davis · Eulogy at Malcolm X’s funeral · February 27, 1965</cite>
+      <nav class="quote-navigation" aria-label="Main navigation">
+        <a href="#divided-we-stand">Headlines</a>
+        <a href="#top">The project</a>
+        <a href="#today">Today</a>
+        <a href="#stories">Stories</a>
+        <a href="#unity">Unity</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="divided-intro" id="divided-we-stand" aria-labelledby="divided-title">
+      <div class="divided-inner">
+        <header class="divided-header">
+          <div class="divided-copy">
+            <h1 class="divided-title" id="divided-title">DIVIDED <span>WE STAND</span></h1>
+            <div class="divided-lead">
+              <p class="divided-question">What can Malcolm X teach us today about division, misrepresentation, and the importance of unity?</p>
+            </div>
+          </div>
+          <figure class="divided-visual">
+            <div class="portrait-panel">
+              <img class="malcolm-cutout" src="malcolm-back-cutout.png" alt="" aria-hidden="true">
+            </div>
+          </figure>
+        </header>
+
+        <div class="news-intro"><p>The division we see today...</p></div>
+        <div class="headline-grid" aria-label="Recent stories about framing and division">
+          <article class="headline-card">
+            <figure class="headline-visual">
+              <img src="https://politifact.com/wp-content/uploads/2026/10/trump-el-sayed-rally.jpg" alt="President Donald Trump watches video of Abdul El-Sayed during a Michigan campaign rally." loading="lazy">
+              <figcaption class="headline-credit">AP photo via PolitiFact · October 2026</figcaption>
+            </figure>
+            <div class="headline-body">
+              <p class="headline-kicker">01 / Michigan · The label</p>
+              <h2>When a political claim paints a person as a threat</h2>
+              <p>At a Michigan rally, Trump called Abdul El-Sayed a “jihadist Muslim Brotherhood member.” PolitiFact found no evidence for the accusation: El-Sayed had never advocated violence to promote Islam and was not a member of the Muslim Brotherhood.</p>
+              <blockquote class="headline-quote">“Go back to your country.”<cite>In a 2019 CNN interview, Michigan-born El-Sayed said he had heard those words repeatedly.</cite></blockquote>
+              <div class="headline-links">
+                <a href="https://www.politifact.com/factchecks/2026/oct/27/donald-trump/el-sayed-muslim-brotherhood-jihadist-michigan/" target="_blank" rel="noopener noreferrer">Read the fact-check</a>
+                <a href="https://transcripts.cnn.com/show/vjs/date/2019-09-07/segment/01" target="_blank" rel="noopener noreferrer">Hear his 2019 account</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="headline-card">
+            <div class="headline-visual">
+              <div class="headline-poster" role="img" aria-label="A typographic news clipping quoting an attack line about Zohran Mamdani.">
+                <span>Official rhetoric / New York</span>
+                <strong>“They’ll get a communist.”</strong>
+                <span>Howard Lutnick · 2025 · reported by AP</span>
+              </div>
+            </div>
+            <div class="headline-body">
+              <p class="headline-kicker">02 / New York · The campaign frame</p>
+              <h2>How a label travels with Zohran Mamdani</h2>
+              <p>The Associated Press reported that a federal watchdog found three Trump Cabinet members violated the Hatch Act through remarks against Mamdani during his mayoral campaign. One widely reported line from Commerce Secretary Howard Lutnick: “They’ll get a communist.”</p>
+              <blockquote class="headline-quote">“It shapes public perception. It legitimizes prejudice.”<cite>Iman Awad of Emgage Action, quoted by AP on anti-Muslim rhetoric.</cite></blockquote>
+              <div class="headline-links">
+                <a href="https://apnews.com/article/5a97a06b91dd80f59a469de8106d7cb6" target="_blank" rel="noopener noreferrer">Read the AP report</a>
+                <a href="https://apnews.com/article/d01345fb01e610214431a48b222e6294" target="_blank" rel="noopener noreferrer">Read AP on anti-Muslim rhetoric</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="headline-card">
+            <figure class="headline-visual">
+              <img src="https://i.guim.co.uk/img/media/7a4308956d032abfae58432de00b889a65dc6982/310_0_4216_3373/master/4216.jpg?crop=none&amp;dpr=1&amp;s=none&amp;width=900" alt="A rally outside a Brooklyn courthouse seeking justice for Jie Cai “Jacky” Liang." loading="lazy">
+              <figcaption class="headline-credit">Selçuk Acar/Anadolu/Getty Images via The Guardian · December 2026</figcaption>
+            </figure>
+            <div class="headline-body">
+              <p class="headline-kicker">03 / Brooklyn · Grief and backlash</p>
+              <h2>When a tragedy becomes a racial blame game</h2>
+              <p>After Jie Cai “Jacky” Liang’s killing, The Guardian reported that some commentators used the tragedy to stoke racial fears and spread misleading claims about crime. The article also noted that officials had not commented on the assailants’ race.</p>
+              <blockquote class="headline-quote">“Right-wing commentators have rushed to use this tragedy to divide Black and Asian workers.”<cite>New York City Party for Socialism and Liberation, quoted by The Guardian.</cite></blockquote>
+              <div class="headline-links">
+                <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">Read The Guardian’s report</a>
+                <a href="https://apnews.com/article/938481103c649846969bd1b281ade301" target="_blank" rel="noopener noreferrer">Read AP on the case</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="headline-card">
+            <figure class="headline-visual">
+              <img src="https://i.guim.co.uk/img/media/1162950da4872861241ecab6e93bb5d73aee9521/0_0_5349_3566/master/5349.jpg?crop=none&amp;dpr=1&amp;s=none&amp;width=900" alt="The Milwaukee Islamic Dawah Center after a deadly shooting." loading="lazy">
+              <figcaption class="headline-credit">Brett Johnsen/Zuma Press Wire/Shutterstock via The Guardian · December 2026</figcaption>
+            </figure>
+            <div class="headline-body">
+              <p class="headline-kicker">04 / Milwaukee · Targeted violence</p>
+              <h2>A mosque shooting—and the words around it</h2>
+              <p>Police described the December 11 shooting as a targeted attack on Milwaukee’s Muslim community. AP reported that mosques and Islamic schools had received threats in the days before, while noting that a connection to the shooting was not yet clear.</p>
+              <blockquote class="headline-quote">“Unchecked hatred can radicalize people to violence.”<cite>Abdul El-Sayed, quoted by AP after the shooting.</cite></blockquote>
+              <div class="headline-links">
+                <a href="https://apnews.com/article/c70eb31dc2cce60b7fd6b643e28bf66c" target="_blank" rel="noopener noreferrer">Read AP’s coverage</a>
+                <a href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer">Read The Guardian’s report</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="news-intro news-outro"><p>...is not dissimilar to the division we saw back then.</p></div>
+      </div>
+    </section>
+
+    <section class="quote-journey" id="quote-journey" aria-labelledby="journey-title">
+      <div class="quote-journey-inner">
+        <h2 id="journey-title">As told by Malcolm</h2>
+        <p class="intro-copy">These passages trace Malcolm X’s changing understanding of the struggle for justice: the press’s persistent focus on violence, the different approaches he and Dr. King took toward a shared goal, and his final reflection on the role he had been given.</p>
+
+        <ol class="quote-path">
+          <li>
+            <p class="quote-step">The accusation</p>
+            <blockquote>“But the white reporters kept wanting me linked with that word ‘violence.’ I doubt if I had one interview without having to deal with that accusation.”</blockquote>
+            <cite>The Autobiography of Malcolm X · p. 422</cite>
+          </li>
+          <li>
+            <p class="quote-step">Different approaches, shared goal</p>
+            <blockquote>“And in the racial climate of this country today, it is anybody’s guess which of the ‘extremes’ in approach to the black man’s problems might personally meet a fatal catastrophe first—‘non-violent’ Dr. King, or so-called ‘violent’ me.”</blockquote>
+            <cite>The Autobiography of Malcolm X · p. 435</cite>
+          </li>
+          <li>
+            <p class="quote-step">Reclaiming the label</p>
+            <blockquote>“Yes, I have cherished my ‘demagogue’ role. I know that societies often have killed the people who have helped to change those societies. And if I can die having brought any light, having exposed any meaningful truth that will help to destroy the racist cancer that is malignant in the body of America—then, all of the credit is due to Allah. Only the mistakes have been mine.”</blockquote>
+            <cite>The Autobiography of Malcolm X · Alex Haley’s posthumous epilogue · p. 440</cite>
+          </li>
+        </ol>
+        <aside class="journey-media-quote">
+          <blockquote>“If you're not careful, the newspapers will have you hating the people who are being oppressed, and loving the people who are doing the oppressing.”</blockquote>
+          <cite>Malcolm X, “At the Audubon,” Dec. 13, 1964 · <em>Malcolm X Speaks</em>, p. 93</cite>
+        </aside>
+      </div>
+    </section>
+
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div>
+        <h2 class="hero-title" id="hero-title">What his story<br><em>can tell us</em></h2>
+        <p class="hero-copy">Too often, the press reduced Malcolm X to a demagogue and made him synonymous with violence. His life was more complex. As his experiences and beliefs changed, he continued to challenge injustice and moved toward a broader call for unity. Following that arc—from misrepresentation, through personal transformation, toward solidarity—offers lessons about questioning the stories imposed on people and staying open to growth.</p>
+      </div>
+      <section class="gallery" aria-label="Project photo carousel" data-carousel>
+        <div class="gallery-heading"><span>Malcolm X portrayed by the media as a demagogue</span><span class="gallery-count" aria-live="polite">01 / 03</span></div>
+        <div class="gallery-stage">
+          <figure class="gallery-slide" data-title="Malcolm X portrayed by the media as a demagogue">
+            <a class="photo-frame" href="#story-01" aria-label="Open the story for the first photograph">
+              <img class="gallery-image" src="malcolmfirstphoto.png" alt="Malcolm X looking through a doorway, with another person and a rifle visible in the foreground.">
+            </a>
+            <figcaption class="gallery-caption"><a href="#story-01">Read more</a></figcaption>
+          </figure>
+          <figure class="gallery-slide" data-title="The significance of “TO&nbsp;UNITE” later in Malcolm’s life" hidden>
+            <a class="photo-frame" href="#story-02" aria-label="Open the story for the second photograph">
+              <img class="gallery-image" src="malcolmsecondphoto.png" alt="Malcolm X holding a newspaper while speaking outdoors.">
+            </a>
+            <figcaption class="gallery-caption"><a href="#story-02">Read more</a></figcaption>
+          </figure>
+          <figure class="gallery-slide" data-title="What his legacy can teach us" hidden>
+            <a class="photo-frame" href="#story-03" aria-label="Open the story for the third photograph">
+              <img class="gallery-image" src="malcolmthirdphoto.png" alt="Close-up black-and-white portrait of Malcolm X smiling.">
+            </a>
+            <figcaption class="gallery-caption"><a href="#story-03">Read more</a></figcaption>
+          </figure>
+        </div>
+        <div class="gallery-controls" aria-label="Photo carousel controls">
+          <button type="button" class="gallery-prev">Previous</button>
+          <div class="gallery-dots" aria-label="Choose a photo">
+            <button type="button" aria-label="Show photo 1" aria-current="true">01</button>
+            <button type="button" aria-label="Show photo 2" aria-current="false">02</button>
+            <button type="button" aria-label="Show photo 3" aria-current="false">03</button>
+          </div>
+          <button type="button" class="gallery-next">Next</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="section stories" id="stories" aria-label="Photo stories">
+      <article class="story-feature" id="story-01" aria-labelledby="story-01-title">
+        <div class="story-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/BsYWD2EqavQ?rel=0" title="The Hate That Hate Produced (1959) — Malcolm X's first television appearance" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="video-caption"><em>The Hate That Hate Produced</em> (1959) · Watch the documentary segment.</p>
+        </div>
+        <div class="story-feature-copy">
+          <p class="story-kicker">Photo 01 · Media framing</p>
+          <h3 id="story-01-title">What this frame asks us to see</h3>
+          <p>This photograph places Malcolm X in a doorway beside a rifle, a composition that can make him appear as a “violent, militant demagogue”—a demagogue being a political leader who wins support by appealing to emotion, fear, and prejudice rather than reason or evidence. The image is only one frame; without context, it can make a complex person and political life seem to have one meaning.</p>
+          <p><em>The Hate That Hate Produced</em>, a five-part television documentary broadcast in 1959, introduced Malcolm X and the Nation of Islam to many mainstream viewers. Dramatically edited to maximize shock, it described itself as a study of “the rise of black racism.” That framing encouraged audiences to encounter Malcolm through a story of racial threat before hearing the broader context of his arguments. It helped attach him to an image of hate and militancy; at the same time, the broadcast drew new attention and growing membership to the Nation of Islam and made Malcolm a national figure. The documentary is a useful case study in how a story can amplify someone’s visibility while narrowing the terms on which the public sees them.</p>
+        </div>
+      </article>
+      <article class="story-feature" id="story-02" aria-labelledby="story-02-title">
+        <div class="story-feature-image">
+          <img class="story-photo" src="malcolmphoto4.png" alt="Black-and-white portrait of Malcolm X beside text about light, understanding, love, patience, and unity.">
+        </div>
+        <div class="story-feature-copy">
+          <p class="story-kicker">Photo 02 · Unity</p>
+          <h3 id="story-02-title">The significance of <span class="nowrap">“TO&nbsp;UNITE”</span> later in Malcolm’s life</h3>
+          <p>Earlier in his life, while he was a leader in the Nation of Islam, Malcolm called for Black separation and self-determination in response to a society built on racial violence and exclusion. After leaving the organization in 1964 and making the pilgrimage to Mecca, his understanding of race and Islam broadened. He continued to condemn racism and defend Black self-determination, while also seeing new possibilities for people of different backgrounds to work toward shared goals.</p>
+          <p>He put that wider vision into practice by helping establish the Organization of Afro-American Unity, which sought to bring Black Americans and people of African descent across the Americas into a political coalition. His transformation does not erase his earlier beliefs; it shows how experience can change the way someone imagines solidarity. The image’s words about understanding, patience, and unity invite us to consider how people can keep their commitment to justice while building alliances.</p>
+        </div>
+      </article>
+      <article class="story-feature" id="story-03" aria-labelledby="story-03-title">
+        <div class="story-feature-image">
+          <img class="story-photo" src="malcolm-legacy-mural.jpg" alt="A large color mural of Malcolm X painted on the side of a neighborhood building.">
+        </div>
+        <div class="story-feature-copy">
+          <p class="story-kicker">Photo 03 · Legacy</p>
+          <h3 id="story-03-title">What his legacy can teach us</h3>
+          <p>The mural pairs Malcolm X’s portrait with a familiar line about education and the future. There is a small but telling difference in the wording: the mural omits the word “only.” In the OAAU’s founding statement, which Malcolm read aloud on June 28, 1964, the line says that tomorrow belongs “only to the people who prepare for it today.” That detail is a reminder to trace quotations to their source and context as they travel.</p>
+          <p>That same care matters when we remember Malcolm. His life cannot be reduced to a press label like “demagogue,” or to a polished symbol that leaves out conflict and change. He challenged racism and defended Black self-determination while his political vision developed toward broader international solidarity and coalition-building. His legacy asks us to look beyond a single image, examine who gets to define a person or a community, and make room for growth while staying focused on justice.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="history-to-today" aria-label="Transition from Malcolm X's story to present-day data">
+      <p>Malcolm’s story shows how a public image can harden into a label—and how a person’s thinking can change over time. What do Americans today believe about discrimination against different groups?</p>
+      <a href="#today">Look at the numbers ↓</a>
+    </section>
+
+    <section class="section pew-section" id="today" aria-labelledby="today-title">
+      <p class="section-index">Today / Pew Research Center</p>
+      <h2 id="today-title">What the numbers say about division.</h2>
+      <p class="intro-copy">Pew asked Americans how much discrimination different groups face. The answers show broad recognition of bias, alongside sharp partisan differences over who is affected. These figures measure public perceptions, not each group’s lived experience: the 2025 survey asked 3,589 U.S. adults whether each group faces at least some discrimination.</p>
+      <div class="pew-grid">
+        <article class="pew-card">
+          <p class="pew-kicker">Highest of 20 groups asked</p>
+          <span class="pew-value">82%</span>
+          <p>of U.S. adults say immigrants in the country illegally face at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <p class="pew-kicker">Transgender people</p>
+          <span class="pew-value">77%</span>
+          <p>say transgender people face at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <p class="pew-kicker">Black people and Muslims</p>
+          <span class="pew-value">74%</span>
+          <p>say each of these groups faces at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <p class="pew-kicker">Democrats / Republicans</p>
+          <span class="pew-value is-comparison">94% / 54%</span>
+          <p>say Black people face at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <p class="pew-kicker">Media portrayal today</p>
+          <span class="pew-value">59%</span>
+          <p>of U.S. Muslims say portrayals of Muslims in TV and movies are unfair.</p>
+          <p class="pew-source">Pew Research Center · 2026 · U.S. Muslims<br><a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section unity-section" id="unity" aria-labelledby="unity-title">
+      <div class="unity-heading">
+        <p class="section-index">Malcolm’s evolving call for collective action</p>
+        <h2 id="unity-title">Why “TO UNITE” still matters</h2>
+        <p class="intro-copy">There is a lot to learn from Malcolm’s life. We can change how we see one another and understand unity as an important way to achieve positive change in our society. News today is crowded with division and violence, yet we also see people showing up for one another across lines of race, religion, and community. Those moments turn unity into action. Malcolm’s own views changed: while he continued to call for Black self-determination, he came to see broader solidarity as another way to confront injustice and work toward shared goals. His path reminds us that we, too, can learn, change, and build together.</p>
+      </div>
+      <div class="unity-mosaic" aria-label="Recent examples of solidarity and representation">
+        <article class="unity-photo-card unity-photo-card--metric">
+          <figure><img src="liang-fundraiser.jpg" alt="Memorial artwork for Jie Cai ‘Jacky’ Liang at a candlelight vigil. The attached news graphic reports a fundraiser for his family." loading="lazy"></figure>
+          <div class="unity-metric-copy">
+            <p class="section-index">Jie Cai “Jacky” Liang · community support</p>
+            <strong>$12M+</strong>
+            <p>Raised by more than 156,000 donors for Liang’s family by Dec. 12, 2026, according to The Washington Post.</p>
+            <a href="https://www.washingtonpost.com/nation/2026/12/12/fundraiser-jacky-liangs-family-surpasses-12m-breaking-2026-records/" target="_blank" rel="noopener noreferrer">Read the report</a>
+          </div>
+        </article>
+        <article class="unity-photo-card unity-photo-card--milwaukee">
+          <figure><img src="milwaukee-center-gathering.jpg" alt="Crowd gathered outside the Milwaukee Islamic Dawah Center; a foreground sign reads ‘We stand with Dawah.’" loading="lazy"><figcaption>A sign reads, “We stand with Dawah.” Project-supplied photo.</figcaption></figure>
+        </article>
+        <article class="unity-photo-card">
+          <figure><img src="milwaukee-community-member.jpg" alt="A community member stands outside the Milwaukee Islamic Dawah Center." loading="lazy"><figcaption>A community member at the Dawah Center. Project-supplied photo.</figcaption></figure>
+        </article>
+        <article class="unity-photo-card">
+          <figure><img src="milwaukee-solidarity-sign.jpg" alt="Neighbors hold signs including ‘United We Stand’ outside the Milwaukee Islamic Dawah Center." loading="lazy"><figcaption>Neighbors gather around a message of solidarity. Project-supplied photo.</figcaption></figure>
+        </article>
+        <article class="unity-photo-card">
+          <figure><img src="malcolmphoto7.png" alt="Victor Wembanyama wearing a dark green thobe before a basketball game." loading="lazy"><figcaption>Victor Wembanyama wore a thobe before a game to honor Eid al-Adha. <a href="https://www.expressnews.com/sports/spurs/article/wemby-wears-arabic-thobe-honor-islamic-holiday-eid-22282618.php" target="_blank" rel="noopener noreferrer">Read the report</a></figcaption></figure>
+        </article>
+        <article class="unity-photo-card unity-photo-card--campaign">
+          <figure><img src="mamdani-campaign.jpg" alt="Zohran Mamdani speaks to supporters beside the campaign sign ‘A City We Can Win.’" loading="lazy"><figcaption>A campaign image centered on a shared vision for New York. Project-supplied photo.</figcaption></figure>
+        </article>
+        <article class="unity-photo-card">
+          <figure><img src="mamdani-supporters.jpg" alt="Supporters celebrate at a Zohran Mamdani election night gathering." loading="lazy"><figcaption>Supporters celebrate Mamdani’s 2025 mayoral victory. <a href="https://www.ap.org/news-highlights/spotlights/2025/photos-of-zohran-mamdani-and-his-supporters-as-they-celebrate-his-election-as-nycs-mayor/" target="_blank" rel="noopener noreferrer">See AP’s election photos</a></figcaption></figure>
+        </article>
+        <article class="unity-photo-card unity-photo-card--portrait">
+          <figure><img src="elsayed-senate.jpg" alt="News graphic showing Abdul El-Sayed after winning Michigan’s U.S. Senate seat." loading="lazy"><figcaption>Abdul El-Sayed after his 2026 Senate victory in Michigan. <a href="https://www.michiganpublic.org/politics-government/2026-11-04/who-won-michigan-us-senate-race" target="_blank" rel="noopener noreferrer">Read Michigan Public’s report</a></figcaption></figure>
+        </article>
+      </div>
+      <div class="unity-voices" aria-label="Words of solidarity">
+        <blockquote>“This is a moment for empathy and justice.”<cite>Joint statement from Asian and Black civil-rights groups after Liang’s killing · <a href="https://www.naacpldf.org/wp-content/uploads/Joint-Statement-_Unity_Liang.pdf" target="_blank" rel="noopener noreferrer">Read the statement</a></cite></blockquote>
+        <blockquote>“He turned toward the shooter and gave him everything he had … including his life.”<cite>Will Perry, former executive director of the Milwaukee Islamic Dawah Center, quoted by the Associated Press · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">Read the report</a></cite></blockquote>
+      </div>
+      <p class="unity-source-note">For reporting from the Milwaukee vigil, see <a href="https://www.nytimes.com/2026/12/13/us/milwaukee-mosque-shooting-vigil.html" target="_blank" rel="noopener noreferrer">The New York Times article shared with this project</a>. This section uses quotes verified in the cited statements and reporting.</p>
+    </section>
+  </main>
+
+  <details class="sources">
+    <summary>Sources</summary>
+    <ul>
+      <li>Ossie Davis, eulogy at Malcolm X’s funeral, Feb. 27, 1965 · <a href="https://www.malcolmx.com/eulogy/" target="_blank" rel="noopener noreferrer">Official Malcolm X website</a>.</li>
+      <li>Malcolm X, <em>The Autobiography of Malcolm X</em>, pp. 422 and 435. The final “demagogue” passage on p. 440 appears in Alex Haley’s posthumous epilogue; see <a href="https://alexhaley.com/2018/08/06/the-autobiography-of-malcolm-x-epilogue/" target="_blank" rel="noopener noreferrer">Haley’s epilogue</a>.</li>
+      <li>Malcolm X, “At the Audubon,” Dec. 13, 1964, in <em>Malcolm X Speaks: Selected Speeches and Statements</em>, ed. George Breitman (1965), p. 93 · <a href="https://malcolmxfiles.blogspot.com/2013/07/at-audubon-ballroom-dec-13-1964.html" target="_blank" rel="noopener noreferrer">speech transcript</a>.</li>
+      <li>Malcolm X, “Racism: The Cancer That Is Destroying America,” <em>Egyptian Gazette</em>, Aug. 25, 1964 (source of the “We need more light” quotation on the image in Photo Story 02) · <a href="https://cryptostream.tech/audio/EDU_Malcolm_X_Complete_7GB/EDU_Malcolm_X_text_Malcolm_X_Collected_Speeches_Volume_2.pdf#page=155" target="_blank" rel="noopener noreferrer">Collected Speeches, Debates &amp; Interviews, vol. 2</a>.</li>
+      <li>Malcolm X, address at the OAAU founding rally, June 28, 1964, reading “Basic Aims and Objectives” · <a href="https://www.icit-digital.org/articles/malcolm-x-s-speech-at-the-oaau-founding-rally-june-28-1964" target="_blank" rel="noopener noreferrer">speech transcript</a>. The mural image shortens the education line; the transcript includes “only.”</li>
+      <li>“The Hate That Hate Produced” · <a href="https://ccnmtl.columbia.edu/projects/mmt/mxp/events/5138.html" target="_blank" rel="noopener noreferrer">The Malcolm X Project at Columbia University</a> · <a href="https://cgi.pbs.org/wgbh/amex/malcolmx/timeline/timeline2.html" target="_blank" rel="noopener noreferrer">PBS timeline</a> · <a href="https://www.youtube.com/watch?v=BsYWD2EqavQ" target="_blank" rel="noopener noreferrer">documentary video</a>.</li>
+      <li>Malcolm X’s evolving views after Mecca and the founding of the OAAU · <a href="https://nmaahc.si.edu/explore/stories/malcolm-x-transformation" target="_blank" rel="noopener noreferrer">National Museum of African American History and Culture</a>.</li>
+      <li>Pew Research Center, <a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">“How Much Discrimination Do Americans Say Groups Face in the U.S.?”</a> (2025), survey of 3,589 U.S. adults.</li>
+      <li>Pew Research Center, <a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">“25 Years After 9/11, a Portrait of Muslim Americans”</a> (2026).</li>
+      <li>Abdul El-Sayed coverage · <a href="https://www.politifact.com/factchecks/2026/oct/27/donald-trump/el-sayed-muslim-brotherhood-jihadist-michigan/" target="_blank" rel="noopener noreferrer">PolitiFact fact-check</a> · <a href="https://transcripts.cnn.com/show/vjs/date/2019-09-07/segment/01" target="_blank" rel="noopener noreferrer">CNN transcript</a> · <a href="https://www.michiganpublic.org/politics-government/2026-11-04/who-won-michigan-us-senate-race" target="_blank" rel="noopener noreferrer">Michigan Public on his 2026 Senate win</a>.</li>
+      <li>Zohran Mamdani coverage · <a href="https://apnews.com/article/5a97a06b91dd80f59a469de8106d7cb6" target="_blank" rel="noopener noreferrer">AP on federal watchdog findings</a> · <a href="https://apnews.com/article/d01345fb01e610214431a48b222e6294" target="_blank" rel="noopener noreferrer">AP on anti-Muslim rhetoric</a> · <a href="https://www.ap.org/news-highlights/spotlights/2025/photos-of-zohran-mamdani-and-his-supporters-as-they-celebrate-his-election-as-nycs-mayor/" target="_blank" rel="noopener noreferrer">AP election-night photo gallery</a>.</li>
+      <li>Jie Cai “Jacky” Liang reporting · <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian on backlash and racial blame</a> · <a href="https://apnews.com/article/938481103c649846969bd1b281ade301" target="_blank" rel="noopener noreferrer">AP on the case</a> · <a href="https://www.washingtonpost.com/nation/2026/12/12/fundraiser-jacky-liangs-family-surpasses-12m-breaking-2026-records/" target="_blank" rel="noopener noreferrer">The Washington Post on the fundraiser</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/national-protests-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian on planned rallies</a>.</li>
+      <li>Asian and Black civil-rights groups, <a href="https://www.naacpldf.org/wp-content/uploads/Joint-Statement-_Unity_Liang.pdf" target="_blank" rel="noopener noreferrer">joint statement on Liang’s killing</a> (Dec. 9, 2026).</li>
+      <li>Milwaukee Islamic Dawah Center shooting and community response · <a href="https://apnews.com/article/c70eb31dc2cce60b7fd6b643e28bf66c" target="_blank" rel="noopener noreferrer">AP on the attack</a> · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">AP on Dawud Alston and the community response</a> · <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">WISN on the interfaith gathering</a> · <a href="https://city.milwaukee.gov/ImageLibrary/Groups/ccCouncil/News/2026/District-01/Standing-against-hate-and-violence-joint-statement.pdf" target="_blank" rel="noopener noreferrer">Milwaukee Common Council statement</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer">The Guardian report</a> · <a href="https://www.nytimes.com/2026/12/13/us/milwaukee-mosque-shooting-vigil.html" target="_blank" rel="noopener noreferrer">New York Times vigil coverage shared with this project</a>.</li>
+      <li>Victor Wembanyama’s Eid al-Adha outfit · <a href="https://www.expressnews.com/sports/spurs/article/wemby-wears-arabic-thobe-honor-islamic-holiday-eid-22282618.php" target="_blank" rel="noopener noreferrer">San Antonio Express-News</a>.</li>
+      <li>Photos added to the unity section were supplied by the project author; original photographers and publication credits were not included with the image files.</li>
+    </ul>
+  </details>
+
+  <footer><p>Imagining Malcolm · Division, media, and unity</p><p><a href="#top">Back to the beginning</a></p></footer>
+  <script>
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const slides = [...carousel.querySelectorAll(".gallery-slide")];
+      const dots = [...carousel.querySelectorAll(".gallery-dots button")];
+      const count = carousel.querySelector(".gallery-count");
+      const heading = carousel.querySelector(".gallery-heading > span:first-child");
+      let active = 0;
+      const show = (index) => {
+        active = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => { slide.hidden = i !== active; });
+        if (heading && slides[active].dataset.title) heading.textContent = slides[active].dataset.title;
+        dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
+        count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      };
+      carousel.querySelector(".gallery-prev").addEventListener("click", () => show(active - 1));
+      carousel.querySelector(".gallery-next").addEventListener("click", () => show(active + 1));
+      dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    });
+
+    const quoteTrack = document.querySelector(".quote-track");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (quoteTrack && !prefersReducedMotion) {
+      let offset = 0;
+      let previousTime = 0;
+      const pixelsPerSecond = 72;
+      const moveQuotes = (time) => {
+        if (previousTime) offset += (time - previousTime) * pixelsPerSecond / 1000;
+        previousTime = time;
+
+        const gap = parseFloat(getComputedStyle(quoteTrack).columnGap) || 0;
+        let firstQuote = quoteTrack.firstElementChild;
+        while (firstQuote) {
+          const stride = firstQuote.getBoundingClientRect().width + gap;
+          if (offset < stride) break;
+          quoteTrack.appendChild(firstQuote);
+          offset -= stride;
+          firstQuote = quoteTrack.firstElementChild;
+        }
+
+        quoteTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
+        requestAnimationFrame(moveQuotes);
+      };
+      requestAnimationFrame(moveQuotes);
+    }
+  </script>
+</body>
+</html>
