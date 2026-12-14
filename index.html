@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#b32632">
   <meta name="description" content="A project asking what Malcolm X can teach us about division, media framing, and unity today.">
-  <title>Imagining Malcolm — Beyond the Narrative</title>
+  <link rel="icon" type="image/png" href="malcolm-back-cutout.png">
+  <title>Imagining Malcolm — What His Story Can Tell Us</title>
   <style>
     :root {
       color-scheme: light;
@@ -99,7 +100,8 @@
     .divided-lead { margin-top: 1.35rem; }
     .divided-question { max-width: 38rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1.35; }
     .divided-visual { min-width: 0; margin: 0; }
-    .portrait-panel { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.16; background: radial-gradient(ellipse at 34% 42%, rgba(183,165,141,.3), transparent 43%), linear-gradient(145deg, #302922, #121110 78%); box-shadow: 10px 10px 0 var(--red); }
+    .portrait-panel { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.16; background: radial-gradient(ellipse at 72% 40%, rgba(183,165,141,.13), transparent 42%), linear-gradient(145deg, #080808, #171513 78%); box-shadow: 10px 10px 0 var(--red); }
+    .portrait-panel::before { content: "X"; position: absolute; z-index: 1; top: 42%; left: 0; color: rgba(245,241,233,.1); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(18rem, 30vw, 28rem); font-weight: 700; line-height: .7; transform: translateY(-50%) rotate(-8deg); pointer-events: none; }
     .malcolm-cutout { position: absolute; z-index: 2; right: -5%; bottom: -8%; height: 112%; width: auto; max-width: 74%; object-fit: contain; object-position: bottom right; filter: drop-shadow(-9px 0 20px rgba(12,11,10,.42)); pointer-events: none; }
     .news-intro { display: flex; align-items: center; gap: 1rem; margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
     .news-intro::before { flex: 0 0 3rem; height: 3px; background: var(--red); content: ""; }
@@ -159,6 +161,23 @@
     .pew-card .pew-source { margin-top: 1.1rem; color: var(--muted); font-size: .67rem; line-height: 1.5; }
     .pew-card a { font-weight: 700; text-underline-offset: .2em; }
     .pew-note { max-width: 48rem; margin-top: 1.4rem; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .journey-media-quote { max-width: 52rem; margin: 3.2rem auto 0; padding: 1.6rem 1.2rem 0; border-top: 1px solid rgba(245,241,233,.34); color: var(--paper); text-align: center; }
+    .journey-media-quote blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.4; }
+    .journey-media-quote cite { display: block; margin-top: .8rem; color: var(--sepia); font-size: .68rem; font-style: normal; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .unity-section { background: var(--paper); }
+    .unity-heading, .unity-feature, .unity-ideas { max-width: 1320px; margin-inline: auto; }
+    .unity-heading { margin-bottom: 2.3rem; }
+    .unity-heading h2 { max-width: 16ch; }
+    .unity-feature { display: grid; grid-template-columns: minmax(16rem, .72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+    .unity-image-frame { width: min(100%, 440px); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; color: var(--paper); background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
+    .unity-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .unity-image-frame figcaption { padding: .7rem .8rem; color: rgba(245,241,233,.82); font-size: .68rem; line-height: 1.45; }
+    .unity-feature-copy h3 { max-width: 14ch; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 4vw, 3.8rem); font-weight: 400; letter-spacing: -.05em; line-height: 1.02; }
+    .unity-feature-copy p { max-width: 40rem; color: #45413c; font-size: 1rem; line-height: 1.7; }
+    .unity-ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+    .unity-idea { padding-top: .9rem; border-top: 3px solid var(--red); }
+    .unity-idea h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; font-weight: 400; }
+    .unity-idea p { margin: .55rem 0 0; color: var(--muted); font-size: .87rem; line-height: 1.6; }
     .story-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
     .story-feature-image { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
     .story-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -188,7 +207,9 @@
       .divided-visual { width: min(100%, 640px); }
       .pew-grid { grid-template-columns: 1fr; }
       .pew-card { min-height: 0; }
-      .story-feature { grid-template-columns: 1fr; }
+      .story-feature, .unity-feature { grid-template-columns: 1fr; }
+      .unity-image-frame { justify-self: center; }
+      .unity-ideas { grid-template-columns: 1fr; gap: 1rem; }
       .story-kicker { margin-bottom: 1rem; }
     }
     @media (max-width: 560px) {
@@ -339,23 +360,46 @@
           </article>
         </div>
 
-        <div class="divided-bridge">
-          <p>...is not dissimilar to the division we saw back then.</p>
-          <a href="#top">Move into Malcolm’s story ↓</a>
-        </div>
+        <div class="news-intro news-outro"><p>...is not dissimilar to the division we saw back then.</p></div>
+      </div>
+    </section>
+
+    <section class="quote-journey" id="quote-journey" aria-labelledby="journey-title">
+      <div class="quote-journey-inner">
+        <h2 id="journey-title">As told by Malcolm</h2>
+        <p class="intro-copy">These passages trace Malcolm X’s changing understanding of the struggle for justice: the press’s persistent focus on violence, the different approaches he and Dr. King took toward a shared goal, and his final reflection on the role he had been given.</p>
+
+        <ol class="quote-path">
+          <li>
+            <p class="quote-step">The accusation</p>
+            <blockquote>“But the white reporters kept wanting me linked with that word ‘violence.’ I doubt if I had one interview without having to deal with that accusation.”</blockquote>
+            <cite>The Autobiography of Malcolm X · p. 422</cite>
+          </li>
+          <li>
+            <p class="quote-step">Different approaches, shared goal</p>
+            <blockquote>“And in the racial climate of this country today, it is anybody’s guess which of the ‘extremes’ in approach to the black man’s problems might personally meet a fatal catastrophe first—‘non-violent’ Dr. King, or so-called ‘violent’ me.”</blockquote>
+            <cite>The Autobiography of Malcolm X · p. 435</cite>
+          </li>
+          <li>
+            <p class="quote-step">Reclaiming the label</p>
+            <blockquote>“Yes, I have cherished my ‘demagogue’ role. I know that societies often have killed the people who have helped to change those societies. And if I can die having brought any light, having exposed any meaningful truth that will help to destroy the racist cancer that is malignant in the body of America—then, all of the credit is due to Allah. Only the mistakes have been mine.”</blockquote>
+            <cite>The Autobiography of Malcolm X · p. 440</cite>
+          </li>
+        </ol>
+        <aside class="journey-media-quote">
+          <blockquote>“If you're not careful, the newspapers will have you hating the people who are being oppressed, and loving the people who are doing the oppressing.”</blockquote>
+          <cite>Malcolm X</cite>
+        </aside>
       </div>
     </section>
 
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div>
-        <h2 class="hero-title" id="hero-title">Beyond the<br><em>Narrative.</em></h2>
-        <p class="hero-copy">What can Malcolm X teach us today about division, misrepresentation, and the importance of unity?</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#quote-journey">Follow the quote journey</a>
-        </div>
+        <h2 class="hero-title" id="hero-title">What his story<br><em>can tell us</em></h2>
+        <p class="hero-copy">Too often, the press reduced Malcolm X to a demagogue and made him synonymous with violence. His life was more complex. As his experiences and beliefs changed, he continued to challenge injustice and moved toward a broader call for unity. Following that arc—from misrepresentation, through personal transformation, toward solidarity—offers lessons about questioning the stories imposed on people and staying open to growth.</p>
       </div>
       <section class="gallery" aria-label="Project photo carousel" data-carousel>
-        <div class="gallery-heading"><span>Malcolm X portrayed by the media as a demagogue</span><span class="gallery-count" aria-live="polite">01 / 04</span></div>
+        <div class="gallery-heading"><span>Malcolm X portrayed by the media as a demagogue</span><span class="gallery-count" aria-live="polite">01 / 03</span></div>
         <div class="gallery-stage">
           <figure class="gallery-slide" data-title="Malcolm X portrayed by the media as a demagogue">
             <a class="photo-frame" href="#story-01" aria-label="Open the story for the first photograph">
@@ -375,12 +419,6 @@
             </a>
             <figcaption class="gallery-caption"><a href="#story-03">Read more</a></figcaption>
           </figure>
-          <figure class="gallery-slide" data-title="Mecca and a wider idea of unity" hidden>
-            <a class="photo-frame" href="#quote-journey" aria-label="Follow the quote journey from the Mecca photograph">
-              <img class="gallery-image" src="malcolmphoto6.webp" alt="Black-and-white view of the Kaaba in Mecca surrounded by pilgrims.">
-            </a>
-            <figcaption class="gallery-caption"><a href="#quote-journey">Continue to the quote journey</a></figcaption>
-          </figure>
         </div>
         <div class="gallery-controls" aria-label="Photo carousel controls">
           <button type="button" class="gallery-prev">Previous</button>
@@ -388,69 +426,10 @@
             <button type="button" aria-label="Show photo 1" aria-current="true">01</button>
             <button type="button" aria-label="Show photo 2" aria-current="false">02</button>
             <button type="button" aria-label="Show photo 3" aria-current="false">03</button>
-            <button type="button" aria-label="Show photo 4" aria-current="false">04</button>
           </div>
           <button type="button" class="gallery-next">Next</button>
         </div>
       </section>
-    </section>
-
-    <section class="quote-journey" id="quote-journey" aria-labelledby="journey-title">
-      <div class="quote-journey-inner">
-        <p class="section-index">The argument / 01–03</p>
-        <h2 id="journey-title">From the label to the shared goal.</h2>
-        <p class="intro-copy">These passages move from the label Malcolm X was repeatedly asked to answer, to the different approaches he and Dr. King took toward a shared goal, and finally to the way he reclaimed the word “demagogue.”</p>
-
-        <ol class="quote-path">
-          <li>
-            <p class="quote-step">01 / The accusation</p>
-            <blockquote>“But the white reporters kept wanting me linked with that word ‘violence.’ I doubt if I had one interview without having to deal with that accusation.”</blockquote>
-            <cite>The Autobiography of Malcolm X · p. 422</cite>
-          </li>
-          <li>
-            <p class="quote-step">02 / Different approaches, shared goal</p>
-            <blockquote>“And in the racial climate of this country today, it is anybody’s guess which of the ‘extremes’ in approach to the black man’s problems might personally meet a fatal catastrophe first—‘non-violent’ Dr. King, or so-called ‘violent’ me.”</blockquote>
-            <cite>The Autobiography of Malcolm X · p. 435</cite>
-          </li>
-          <li>
-            <p class="quote-step">03 / Reclaiming the label</p>
-            <blockquote>“Yes, I have cherished my ‘demagogue’ role. I know that societies often have killed the people who have helped to change those societies. And if I can die having brought any light, having exposed any meaningful truth that will help to destroy the racist cancer that is malignant in the body of America—then, all of the credit is due to Allah. Only the mistakes have been mine.”</blockquote>
-            <cite>The Autobiography of Malcolm X · p. 440</cite>
-          </li>
-        </ol>
-        <a class="journey-next" href="#today">Continue to the Pew data ↓</a>
-      </div>
-    </section>
-
-    <section class="section pew-section" id="today" aria-labelledby="today-title">
-      <p class="section-index">Today / Pew Research Center</p>
-      <h2 id="today-title">What the numbers show about perception and experience.</h2>
-      <p class="intro-copy">These surveys ask different groups different questions. Together, they offer context for the Milwaukee story as you decide how to develop it.</p>
-      <div class="pew-grid">
-        <article class="pew-card">
-          <span class="pew-value">74%</span>
-          <p>of U.S. adults say Muslims in the U.S. face at least some discrimination.</p>
-          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
-        </article>
-        <article class="pew-card">
-          <span class="pew-value">59%</span>
-          <p>of U.S. Muslims say portrayals of Muslims in TV and movies are unfair.</p>
-          <p class="pew-source">Pew Research Center · 2026 · U.S. Muslims<br><a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
-        </article>
-        <article class="pew-card">
-          <span class="pew-value">34%</span>
-          <p>of U.S. Muslims say someone expressed support for them in the past year because they are Muslim.</p>
-          <p class="pew-source">Pew Research Center · 2026 · U.S. Muslims<br><a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
-        </article>
-      </div>
-      <p class="pew-note">The figures describe public perceptions and Muslim Americans’ reported experiences; they do not establish the motive for any individual event.</p>
-    </section>
-
-    <section class="malcolm-quote-divider" aria-label="Malcolm X on the press">
-      <blockquote>
-        <p><em>If you're not careful, the newspapers will have you hating the people who are being oppressed, and loving the people who are doing the oppressing.</em></p>
-        <cite>Malcolm X</cite>
-      </blockquote>
     </section>
 
     <section class="section stories" id="stories" aria-label="Photo stories">
@@ -489,6 +468,63 @@
       </article>
     </section>
 
+    <section class="section pew-section" id="today" aria-labelledby="today-title">
+      <p class="section-index">Today / Pew Research Center</p>
+      <h2 id="today-title">What the numbers say about bias and belonging.</h2>
+      <p class="intro-copy">These surveys show that public opinion and lived experience are not all the same. Many U.S. adults recognize discrimination against Muslims, while many Muslim respondents say media portrayals remain unfair. The figures also point to everyday solidarity alongside those experiences.</p>
+      <div class="pew-grid">
+        <article class="pew-card">
+          <span class="pew-value">74%</span>
+          <p>of U.S. adults say Muslims in the U.S. face at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <span class="pew-value">59%</span>
+          <p>of U.S. Muslims say portrayals of Muslims in TV and movies are unfair.</p>
+          <p class="pew-source">Pew Research Center · 2026 · U.S. Muslims<br><a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <span class="pew-value">34%</span>
+          <p>of U.S. Muslims say someone expressed support for them in the past year because they are Muslim.</p>
+          <p class="pew-source">Pew Research Center · 2026 · U.S. Muslims<br><a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+      </div>
+      <p class="pew-note">These questions were asked of different groups and measure different things, so read them as snapshots of perception and experience rather than one single measure of public opinion.</p>
+    </section>
+
+    <section class="section unity-section" id="unity" aria-labelledby="unity-title">
+      <div class="unity-heading">
+        <p class="section-index">Beyond the headlines · Unity in practice</p>
+        <h2 id="unity-title">What does unity look like?</h2>
+        <p class="intro-copy">Unity can be practiced in public and ordinary ways: recognizing another person’s faith, speaking up when stereotypes spread, and making space for people to share their traditions. This section can grow to include more examples from different communities.</p>
+      </div>
+      <div class="unity-feature">
+        <figure class="unity-image-frame">
+          <img class="unity-image" src="malcolmphoto7.png" alt="Victor Wembanyama wearing a thobe, shown as an example of public support for Muslim communities and Eid.">
+          <figcaption>One starting example: a visible gesture of respect and support around Eid.</figcaption>
+        </figure>
+        <div class="unity-feature-copy">
+          <p class="section-index">A moment of recognition</p>
+          <h3>Showing support across difference</h3>
+          <p>Wembanyama’s choice to wear a thobe around Eid can open a conversation about how people honor one another’s faith and culture. A single gesture does not erase division, but it can make belonging visible and invite others to learn.</p>
+          <p>The broader story can include many kinds of solidarity: people listening across differences, challenging dehumanizing language, and working together toward shared goals.</p>
+        </div>
+      </div>
+      <div class="unity-ideas" aria-label="Examples of everyday solidarity">
+        <article class="unity-idea">
+          <h3>Make space</h3>
+          <p>Show up for a neighbor’s celebration and learn what it means to them.</p>
+        </article>
+        <article class="unity-idea">
+          <h3>Challenge the frame</h3>
+          <p>Question language that reduces a whole community to a stereotype or threat.</p>
+        </article>
+        <article class="unity-idea">
+          <h3>Find shared work</h3>
+          <p>Build relationships around common needs such as safety, dignity, and opportunity.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <details class="sources">
