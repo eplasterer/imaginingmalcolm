@@ -181,7 +181,7 @@
     .unity-photo-card img { display: block; width: 100%; aspect-ratio: 1.22; object-fit: cover; background: var(--ink); }
     .unity-photo-card figcaption { padding: .8rem .9rem 1rem; color: #45413c; font-size: .78rem; line-height: 1.45; }
     .unity-photo-card figcaption a { color: var(--ink); font-size: .64rem; font-weight: 800; text-decoration-color: var(--red); text-underline-offset: .2em; }
-    .unity-photo-card--campaign img { object-position: center 35%; }
+    .unity-photo-card--wemby img { aspect-ratio: 4 / 5; object-position: center top; }
     .unity-photo-card--portrait img { object-fit: contain; }
     .unity-photo-card--metric { grid-column: span 7; display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(0, 1.2fr); align-items: stretch; color: var(--paper); background: var(--ink); }
     .unity-photo-card--metric figure { min-height: 100%; background: #080808; }
@@ -193,11 +193,13 @@
     .unity-metric-copy a { margin-top: 1.1rem; color: var(--paper); font-size: .68rem; font-weight: 800; text-decoration-color: var(--red); text-underline-offset: .25em; }
     .unity-photo-card--milwaukee { grid-column: span 5; }
     .unity-photo-card--milwaukee img { height: 100%; min-height: 330px; aspect-ratio: auto; }
-    .unity-voices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; max-width: 1320px; margin: 2rem auto 0; }
-    .unity-voices blockquote { margin: 0; padding: 1.4rem 1.5rem; border-left: 4px solid var(--red); background: var(--paper-dark); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.1rem, 2vw, 1.55rem); line-height: 1.4; }
-    .unity-voices cite { display: block; margin-top: .8rem; color: var(--muted); font-family: Arial, Helvetica, sans-serif; font-size: .67rem; font-style: normal; line-height: 1.5; }
-    .unity-source-note { max-width: 1320px; margin: 1rem auto 0; color: var(--muted); font-size: .72rem; line-height: 1.5; }
-    .unity-source-note a { color: inherit; text-underline-offset: .2em; }
+    .unity-voices { max-width: 1320px; margin: clamp(3rem, 6vw, 5rem) auto 0; }
+    .unity-voices-title { margin: 0 0 1.25rem; color: var(--red); font-size: .72rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .unity-voices-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .unity-voices blockquote { display: flex; min-height: 210px; flex-direction: column; justify-content: space-between; margin: 0; padding: clamp(1.4rem, 3vw, 2rem); border-top: 4px solid var(--red); color: var(--paper); background: var(--ink); box-shadow: 0 10px 24px rgba(23,22,21,.12); }
+    .unity-voices blockquote p { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.25; }
+    .unity-voices cite { display: block; margin-top: 1.3rem; color: rgba(245,241,233,.74); font-family: Arial, Helvetica, sans-serif; font-size: .67rem; font-style: normal; line-height: 1.5; }
+    .unity-voices cite a { color: var(--paper); text-underline-offset: .2em; }
     .story-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
     .story-feature-image { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
     .story-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -210,15 +212,14 @@
     .story-kicker { margin: 0 0 2rem; color: var(--red); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     .nowrap { white-space: nowrap; }
 
-    footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4rem 5vw; border-top: 1px solid var(--line); font-size: .78rem; }
-    footer p { margin: 0; }
-    footer a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
-    footer a:hover { color: var(--red); }
-    .sources { padding: .9rem 5vw; border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); font-size: .74rem; }
+    .sources-footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .9rem 5vw; border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); font-size: .74rem; }
+    .sources { flex: 1 1 auto; min-width: 0; color: var(--muted); font-size: .74rem; }
     .sources summary { width: fit-content; color: var(--ink); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
     .sources ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; margin: .8rem 0 .2rem; padding-left: 1.1rem; }
     .sources li { line-height: 1.5; }
     .sources a { color: inherit; text-underline-offset: .2em; }
+    .back-to-beginning { flex: 0 0 auto; color: var(--ink); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-decoration-color: var(--red); text-underline-offset: .25em; text-transform: uppercase; }
+    .back-to-beginning:hover { color: var(--red); }
 
     @media (max-width: 800px) {
       .hero { grid-template-columns: 1fr; min-height: 0; padding-inline: 7vw; }
@@ -231,7 +232,7 @@
       .unity-photo-card, .unity-photo-card--metric, .unity-photo-card--milwaukee { grid-column: span 6; }
       .unity-photo-card--metric { grid-template-columns: minmax(8rem, .85fr) minmax(0, 1.15fr); }
       .unity-photo-card--milwaukee img { min-height: 0; aspect-ratio: 1.22; }
-      .unity-voices { grid-template-columns: 1fr; }
+      .unity-voices-grid { grid-template-columns: 1fr; }
       .story-kicker { margin-bottom: 1rem; }
     }
     @media (max-width: 560px) {
@@ -267,7 +268,8 @@
       .quote-path li::before, .quote-path li:nth-child(2)::before { left: -2.75rem; }
       .journey-next { margin-left: 3.1rem; }
       .sources ul { grid-template-columns: 1fr; }
-      footer { flex-direction: column; padding-inline: 7vw; }
+      .sources-footer { align-items: flex-start; flex-direction: column; gap: .4rem; padding-inline: 7vw; }
+      .sources { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -279,7 +281,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <aside class="opening-quote" aria-label="Excerpt from Ossie Davis’s eulogy">
+  <aside class="opening-quote" id="top" aria-label="Excerpt from Ossie Davis’s eulogy">
     <div class="quote-marquee"><div class="quote-track">
       <span>“DID YOU EVER TALK TO BROTHER MALCOLM?”</span>
       <span>“DID YOU EVER TOUCH HIM, OR HAVE HIM SMILE AT YOU?”</span>
@@ -289,10 +291,10 @@
       <cite>Ossie Davis · Eulogy at Malcolm X’s funeral · February 27, 1965</cite>
       <nav class="quote-navigation" aria-label="Main navigation">
         <a href="#divided-we-stand">Headlines</a>
-        <a href="#top">The project</a>
-        <a href="#today">Today</a>
-        <a href="#stories">Stories</a>
-        <a href="#unity">Unity</a>
+        <a href="#quote-journey">Malcolm’s words</a>
+        <a href="#today">The numbers</a>
+        <a href="#stories">Photo stories</a>
+        <a href="#unity">TO UNITE</a>
       </nav>
     </div>
   </aside>
@@ -411,7 +413,7 @@
           <li>
             <p class="quote-step">Reclaiming the label</p>
             <blockquote>“Yes, I have cherished my ‘demagogue’ role. I know that societies often have killed the people who have helped to change those societies. And if I can die having brought any light, having exposed any meaningful truth that will help to destroy the racist cancer that is malignant in the body of America—then, all of the credit is due to Allah. Only the mistakes have been mine.”</blockquote>
-            <cite>The Autobiography of Malcolm X · Alex Haley’s posthumous epilogue · p. 440</cite>
+            <cite>The Autobiography of Malcolm X · pp. 439–440</cite>
           </li>
         </ol>
         <aside class="journey-media-quote">
@@ -421,7 +423,7 @@
       </div>
     </section>
 
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div>
         <h2 class="hero-title" id="hero-title">What his story<br><em>can tell us</em></h2>
         <p class="hero-copy">Too often, the press reduced Malcolm X to a demagogue and made him synonymous with violence. His life was more complex. As his experiences and beliefs changed, he continued to challenge injustice and moved toward a broader call for unity. Following that arc—from misrepresentation, through personal transformation, toward solidarity—offers lessons about questioning the stories imposed on people and staying open to growth.</p>
@@ -491,8 +493,8 @@
         <div class="story-feature-copy">
           <p class="story-kicker">Photo 03 · Legacy</p>
           <h3 id="story-03-title">What his legacy can teach us</h3>
-          <p>The mural pairs Malcolm X’s portrait with a familiar line about education and the future. There is a small but telling difference in the wording: the mural omits the word “only.” In the OAAU’s founding statement, which Malcolm read aloud on June 28, 1964, the line says that tomorrow belongs “only to the people who prepare for it today.” That detail is a reminder to trace quotations to their source and context as they travel.</p>
-          <p>That same care matters when we remember Malcolm. His life cannot be reduced to a press label like “demagogue,” or to a polished symbol that leaves out conflict and change. He challenged racism and defended Black self-determination while his political vision developed toward broader international solidarity and coalition-building. His legacy asks us to look beyond a single image, examine who gets to define a person or a community, and make room for growth while staying focused on justice.</p>
+          <p>Malcolm’s story resists a single label or a simple ending. He challenged the way the press framed him, continued to demand justice and Black self-determination, and—through experience—expanded his vision of who could work together. Following that arc shows how a person can change without abandoning the pursuit of justice.</p>
+          <p>His life leaves us with a question for our own time: what changes when we meet people beyond the stories told about them? We can challenge distortions, listen across difference, and stand together against injustice. Unity is not a finished answer; it is a choice to keep learning and to work toward change with one another.</p>
         </div>
       </article>
     </section>
@@ -557,43 +559,48 @@
           </div>
         </article>
         <article class="unity-photo-card unity-photo-card--milwaukee">
-          <figure><img src="milwaukee-center-gathering.jpg" alt="Crowd gathered outside the Milwaukee Islamic Dawah Center; a foreground sign reads ‘We stand with Dawah.’" loading="lazy"><figcaption>A sign reads, “We stand with Dawah.” Project-supplied photo.</figcaption></figure>
+          <figure><img src="milwaukee-center-gathering.jpg" alt="Crowd gathered outside the Milwaukee Islamic Dawah Center; a foreground sign reads ‘We stand with Dawah.’" loading="lazy"><figcaption>Neighbors stand with the Dawah Center.</figcaption></figure>
         </article>
         <article class="unity-photo-card">
-          <figure><img src="milwaukee-community-member.jpg" alt="A community member stands outside the Milwaukee Islamic Dawah Center." loading="lazy"><figcaption>A community member at the Dawah Center. Project-supplied photo.</figcaption></figure>
+          <figure><img src="milwaukee-community-member.jpg" alt="David ‘Dawud’ Alston at the Milwaukee Islamic Dawah Center." loading="lazy"><figcaption>David “Dawud” Alston at the Dawah Center.</figcaption></figure>
+        </article>
+        <article class="unity-photo-card unity-photo-card--wemby">
+          <figure><img src="malcolmphoto7.png" alt="Victor Wembanyama wearing a dark green thobe before a basketball game." loading="lazy"><figcaption>Victor Wembanyama wore a thobe to honor Eid al-Adha. <a href="https://www.expressnews.com/sports/spurs/article/wemby-wears-arabic-thobe-honor-islamic-holiday-eid-22282618.php" target="_blank" rel="noopener noreferrer">Read the report</a></figcaption></figure>
+        </article>
+        <article class="unity-photo-card unity-photo-card--earth">
+          <figure><img src="earth-perspective.png" alt="A person looks toward Earth through a spacecraft visor." loading="lazy"><figcaption>A view of Earth from a spacecraft.</figcaption></figure>
         </article>
         <article class="unity-photo-card">
-          <figure><img src="milwaukee-solidarity-sign.jpg" alt="Neighbors hold signs including ‘United We Stand’ outside the Milwaukee Islamic Dawah Center." loading="lazy"><figcaption>Neighbors gather around a message of solidarity. Project-supplied photo.</figcaption></figure>
-        </article>
-        <article class="unity-photo-card">
-          <figure><img src="malcolmphoto7.png" alt="Victor Wembanyama wearing a dark green thobe before a basketball game." loading="lazy"><figcaption>Victor Wembanyama wore a thobe before a game to honor Eid al-Adha. <a href="https://www.expressnews.com/sports/spurs/article/wemby-wears-arabic-thobe-honor-islamic-holiday-eid-22282618.php" target="_blank" rel="noopener noreferrer">Read the report</a></figcaption></figure>
-        </article>
-        <article class="unity-photo-card unity-photo-card--campaign">
-          <figure><img src="mamdani-campaign.jpg" alt="Zohran Mamdani speaks to supporters beside the campaign sign ‘A City We Can Win.’" loading="lazy"><figcaption>A campaign image centered on a shared vision for New York. Project-supplied photo.</figcaption></figure>
-        </article>
-        <article class="unity-photo-card">
-          <figure><img src="mamdani-supporters.jpg" alt="Supporters celebrate at a Zohran Mamdani election night gathering." loading="lazy"><figcaption>Supporters celebrate Mamdani’s 2025 mayoral victory. <a href="https://www.ap.org/news-highlights/spotlights/2025/photos-of-zohran-mamdani-and-his-supporters-as-they-celebrate-his-election-as-nycs-mayor/" target="_blank" rel="noopener noreferrer">See AP’s election photos</a></figcaption></figure>
+          <figure><img src="mamdani-supporters.jpg" alt="Supporters celebrate at a Zohran Mamdani election night gathering." loading="lazy"><figcaption>Supporters celebrate Zohran Mamdani’s 2025 win. <a href="https://www.ap.org/news-highlights/spotlights/2025/photos-of-zohran-mamdani-and-his-supporters-as-they-celebrate-his-election-as-nycs-mayor/" target="_blank" rel="noopener noreferrer">See AP’s photos</a></figcaption></figure>
         </article>
         <article class="unity-photo-card unity-photo-card--portrait">
           <figure><img src="elsayed-senate.jpg" alt="News graphic showing Abdul El-Sayed after winning Michigan’s U.S. Senate seat." loading="lazy"><figcaption>Abdul El-Sayed after his 2026 Senate victory in Michigan. <a href="https://www.michiganpublic.org/politics-government/2026-11-04/who-won-michigan-us-senate-race" target="_blank" rel="noopener noreferrer">Read Michigan Public’s report</a></figcaption></figure>
         </article>
+        <article class="unity-photo-card unity-photo-card--team">
+          <figure><img src="team-usa-flag.png" alt="Team USA athletes gather beneath an American flag." loading="lazy"><figcaption>Team USA beneath the flag.</figcaption></figure>
+        </article>
       </div>
       <div class="unity-voices" aria-label="Words of solidarity">
-        <blockquote>“This is a moment for empathy and justice.”<cite>Joint statement from Asian and Black civil-rights groups after Liang’s killing · <a href="https://www.naacpldf.org/wp-content/uploads/Joint-Statement-_Unity_Liang.pdf" target="_blank" rel="noopener noreferrer">Read the statement</a></cite></blockquote>
-        <blockquote>“He turned toward the shooter and gave him everything he had … including his life.”<cite>Will Perry, former executive director of the Milwaukee Islamic Dawah Center, quoted by the Associated Press · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">Read the report</a></cite></blockquote>
+        <h3 class="unity-voices-title">Unity, in their words</h3>
+        <div class="unity-voices-grid">
+          <blockquote><p>“Hate don’t win. It doesn’t.”</p><cite>Kenya Scarborough, mother of David “Dawud” Alston · <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">WISN report</a></cite></blockquote>
+          <blockquote><p>“We will respond with courage, with truth, justice and compassion.”</p><cite>Hafiz Shafiq, religious director at Masjid Al-Quran Milwaukee · <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">WISN report</a></cite></blockquote>
+          <blockquote><p>“We need to move beyond prayer to engage in concrete acts of solidarity and love.”</p><cite>Bishop Paul Erickson, Greater Milwaukee Synod · <a href="https://milwaukeesynod.org/islamic-dawah-center/" target="_blank" rel="noopener noreferrer">Pastoral message</a></cite></blockquote>
+          <blockquote><p>“We all put our lives on the line every Friday.”</p><cite>Will Perry, former executive director of the Milwaukee Islamic Dawah Center · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">AP report</a></cite></blockquote>
+        </div>
       </div>
-      <p class="unity-source-note">For reporting from the Milwaukee vigil, see <a href="https://www.nytimes.com/2026/12/13/us/milwaukee-mosque-shooting-vigil.html" target="_blank" rel="noopener noreferrer">The New York Times article shared with this project</a>. This section uses quotes verified in the cited statements and reporting.</p>
     </section>
   </main>
 
+  <div class="sources-footer">
   <details class="sources">
     <summary>Sources</summary>
     <ul>
       <li>Ossie Davis, eulogy at Malcolm X’s funeral, Feb. 27, 1965 · <a href="https://www.malcolmx.com/eulogy/" target="_blank" rel="noopener noreferrer">Official Malcolm X website</a>.</li>
-      <li>Malcolm X, <em>The Autobiography of Malcolm X</em>, pp. 422 and 435. The final “demagogue” passage on p. 440 appears in Alex Haley’s posthumous epilogue; see <a href="https://alexhaley.com/2018/08/06/the-autobiography-of-malcolm-x-epilogue/" target="_blank" rel="noopener noreferrer">Haley’s epilogue</a>.</li>
+      <li>Malcolm X, <em>The Autobiography of Malcolm X</em>, pp. 422, 435, and 439–440.</li>
       <li>Malcolm X, “At the Audubon,” Dec. 13, 1964, in <em>Malcolm X Speaks: Selected Speeches and Statements</em>, ed. George Breitman (1965), p. 93 · <a href="https://malcolmxfiles.blogspot.com/2013/07/at-audubon-ballroom-dec-13-1964.html" target="_blank" rel="noopener noreferrer">speech transcript</a>.</li>
       <li>Malcolm X, “Racism: The Cancer That Is Destroying America,” <em>Egyptian Gazette</em>, Aug. 25, 1964 (source of the “We need more light” quotation on the image in Photo Story 02) · <a href="https://cryptostream.tech/audio/EDU_Malcolm_X_Complete_7GB/EDU_Malcolm_X_text_Malcolm_X_Collected_Speeches_Volume_2.pdf#page=155" target="_blank" rel="noopener noreferrer">Collected Speeches, Debates &amp; Interviews, vol. 2</a>.</li>
-      <li>Malcolm X, address at the OAAU founding rally, June 28, 1964, reading “Basic Aims and Objectives” · <a href="https://www.icit-digital.org/articles/malcolm-x-s-speech-at-the-oaau-founding-rally-june-28-1964" target="_blank" rel="noopener noreferrer">speech transcript</a>. The mural image shortens the education line; the transcript includes “only.”</li>
+      <li>Malcolm X, address at the OAAU founding rally, June 28, 1964, reading “Basic Aims and Objectives” · <a href="https://www.icit-digital.org/articles/malcolm-x-s-speech-at-the-oaau-founding-rally-june-28-1964" target="_blank" rel="noopener noreferrer">speech transcript</a>.</li>
       <li>“The Hate That Hate Produced” · <a href="https://ccnmtl.columbia.edu/projects/mmt/mxp/events/5138.html" target="_blank" rel="noopener noreferrer">The Malcolm X Project at Columbia University</a> · <a href="https://cgi.pbs.org/wgbh/amex/malcolmx/timeline/timeline2.html" target="_blank" rel="noopener noreferrer">PBS timeline</a> · <a href="https://www.youtube.com/watch?v=BsYWD2EqavQ" target="_blank" rel="noopener noreferrer">documentary video</a>.</li>
       <li>Malcolm X’s evolving views after Mecca and the founding of the OAAU · <a href="https://nmaahc.si.edu/explore/stories/malcolm-x-transformation" target="_blank" rel="noopener noreferrer">National Museum of African American History and Culture</a>.</li>
       <li>Pew Research Center, <a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">“How Much Discrimination Do Americans Say Groups Face in the U.S.?”</a> (2025), survey of 3,589 U.S. adults.</li>
@@ -602,13 +609,12 @@
       <li>Zohran Mamdani coverage · <a href="https://apnews.com/article/5a97a06b91dd80f59a469de8106d7cb6" target="_blank" rel="noopener noreferrer">AP on federal watchdog findings</a> · <a href="https://apnews.com/article/d01345fb01e610214431a48b222e6294" target="_blank" rel="noopener noreferrer">AP on anti-Muslim rhetoric</a> · <a href="https://www.ap.org/news-highlights/spotlights/2025/photos-of-zohran-mamdani-and-his-supporters-as-they-celebrate-his-election-as-nycs-mayor/" target="_blank" rel="noopener noreferrer">AP election-night photo gallery</a>.</li>
       <li>Jie Cai “Jacky” Liang reporting · <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian on backlash and racial blame</a> · <a href="https://apnews.com/article/938481103c649846969bd1b281ade301" target="_blank" rel="noopener noreferrer">AP on the case</a> · <a href="https://www.washingtonpost.com/nation/2026/12/12/fundraiser-jacky-liangs-family-surpasses-12m-breaking-2026-records/" target="_blank" rel="noopener noreferrer">The Washington Post on the fundraiser</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/national-protests-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian on planned rallies</a>.</li>
       <li>Asian and Black civil-rights groups, <a href="https://www.naacpldf.org/wp-content/uploads/Joint-Statement-_Unity_Liang.pdf" target="_blank" rel="noopener noreferrer">joint statement on Liang’s killing</a> (Dec. 9, 2026).</li>
-      <li>Milwaukee Islamic Dawah Center shooting and community response · <a href="https://apnews.com/article/c70eb31dc2cce60b7fd6b643e28bf66c" target="_blank" rel="noopener noreferrer">AP on the attack</a> · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">AP on Dawud Alston and the community response</a> · <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">WISN on the interfaith gathering</a> · <a href="https://city.milwaukee.gov/ImageLibrary/Groups/ccCouncil/News/2026/District-01/Standing-against-hate-and-violence-joint-statement.pdf" target="_blank" rel="noopener noreferrer">Milwaukee Common Council statement</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer">The Guardian report</a> · <a href="https://www.nytimes.com/2026/12/13/us/milwaukee-mosque-shooting-vigil.html" target="_blank" rel="noopener noreferrer">New York Times vigil coverage shared with this project</a>.</li>
+      <li>Milwaukee Islamic Dawah Center shooting and community response · <a href="https://apnews.com/article/c70eb31dc2cce60b7fd6b643e28bf66c" target="_blank" rel="noopener noreferrer">AP on the attack</a> · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">AP on Dawud Alston and Will Perry</a> · <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">WISN on the interfaith gathering</a> · <a href="https://milwaukeesynod.org/islamic-dawah-center/" target="_blank" rel="noopener noreferrer">Bishop Paul Erickson’s pastoral message</a> · <a href="https://www.wpr.org/religion/islam/milwaukee-mosque-shooting-hateful-rhetoric-david-alston" target="_blank" rel="noopener noreferrer">Wisconsin Public Radio on the community response</a> · <a href="https://city.milwaukee.gov/ImageLibrary/Groups/ccCouncil/News/2026/District-01/Standing-against-hate-and-violence-joint-statement.pdf" target="_blank" rel="noopener noreferrer">Milwaukee Common Council statement</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer">The Guardian report</a> · <a href="https://www.nytimes.com/2026/12/13/us/milwaukee-mosque-shooting-vigil.html" target="_blank" rel="noopener noreferrer">New York Times vigil coverage</a>.</li>
       <li>Victor Wembanyama’s Eid al-Adha outfit · <a href="https://www.expressnews.com/sports/spurs/article/wemby-wears-arabic-thobe-honor-islamic-holiday-eid-22282618.php" target="_blank" rel="noopener noreferrer">San Antonio Express-News</a>.</li>
-      <li>Photos added to the unity section were supplied by the project author; original photographers and publication credits were not included with the image files.</li>
     </ul>
   </details>
-
-  <footer><p>Imagining Malcolm · Division, media, and unity</p><p><a href="#top">Back to the beginning</a></p></footer>
+  <a class="back-to-beginning" href="#top">Back to the beginning ↑</a>
+  </div>
   <script>
     document.querySelectorAll("[data-carousel]").forEach((carousel) => {
       const slides = [...carousel.querySelectorAll(".gallery-slide")];
