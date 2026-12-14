@@ -127,9 +127,7 @@
     .divided-bridge { margin: clamp(2rem, 5vw, 4rem) auto 0; padding: clamp(1.3rem, 3vw, 2.3rem); border-left: 5px solid var(--red); background: var(--paper); }
     .divided-bridge p { max-width: 55rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.3; }
     .divided-bridge a { display: inline-block; margin-top: 1rem; color: var(--ink); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-decoration-color: var(--red); text-underline-offset: .3em; text-transform: uppercase; }
-    .news-outro { justify-content: center; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--line); border-bottom: 0; text-align: center; }
-    .news-outro::before { display: none; }
-    .news-outro p { max-width: 55ch; margin-inline: auto; }
+    .news-outro { margin: clamp(1.2rem, 2.5vw, 2rem) 0 0; padding: .8rem 0 0; border-top: 1px solid var(--line); border-bottom: 0; }
 
     .stories { background: var(--paper-dark); }
     .malcolm-quote-divider { padding: clamp(3.5rem, 8vw, 6rem) 9vw; color: var(--paper); background: var(--ink); text-align: center; }
@@ -137,7 +135,7 @@
     .malcolm-quote-divider blockquote p { margin: 0; }
     .malcolm-quote-divider cite { display: block; margin-top: 1.4rem; color: var(--sepia); font-family: Arial, Helvetica, sans-serif; font-size: .72rem; font-style: normal; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     .quote-journey {
-      position: relative; isolation: isolate; overflow: hidden; padding: clamp(4.5rem, 8vw, 8rem) 9vw;
+      position: relative; isolation: isolate; overflow: hidden; padding: clamp(3rem, 6vw, 6rem) 9vw;
       color: var(--paper); background: var(--ink) url("malcolmphoto6.webp") center 48% / cover no-repeat;
     }
     .quote-journey::before { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(105deg, rgba(10,9,8,.9), rgba(10,9,8,.76) 58%, rgba(10,9,8,.66)); }
@@ -204,7 +202,7 @@
     .unity-closing-quote cite { display: block; margin-top: 1.5rem; color: rgba(245,241,233,.74); font-family: Arial, Helvetica, sans-serif; font-size: .72rem; font-style: normal; line-height: 1.5; }
     .unity-closing-quote cite a { color: var(--paper); text-underline-offset: .2em; }
     .unity-photo-card--interfaith figcaption strong { display: block; margin-bottom: .45rem; }
-    .unity-photo-card--interfaith figcaption blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: .92rem; line-height: 1.4; }
+    .unity-photo-card--interfaith figcaption blockquote { margin: .45rem 0; padding-left: .6rem; border-left: 2px solid var(--red); font: inherit; }
     .story-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
     .story-feature-image { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
     .story-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -220,8 +218,11 @@
     .sources-footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .9rem 5vw; border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); font-size: .74rem; }
     .sources { flex: 1 1 auto; min-width: 0; color: var(--muted); font-size: .74rem; }
     .sources summary { width: fit-content; color: var(--ink); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
-    .sources ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; margin: .8rem 0 .2rem; padding-left: 1.1rem; }
-    .sources li { line-height: 1.5; }
+    .sources .source-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; margin: .9rem 0 .2rem; }
+    .sources .source-group { min-width: 0; }
+    .sources .source-group h3 { margin: 0 0 .55rem; color: var(--ink); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+    .sources .source-group ul { display: block; margin: 0; padding-left: 1.1rem; }
+    .sources .source-group li { margin-bottom: .55rem; line-height: 1.5; }
     .sources a { color: inherit; text-underline-offset: .2em; }
     .back-to-beginning { flex: 0 0 auto; color: var(--ink); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-decoration-color: var(--red); text-underline-offset: .25em; text-transform: uppercase; }
     .back-to-beginning:hover { color: var(--red); }
@@ -272,7 +273,7 @@
       .quote-path::before { left: .75rem; }
       .quote-path li::before, .quote-path li:nth-child(2)::before { left: -2.75rem; }
       .journey-next { margin-left: 3.1rem; }
-      .sources ul { grid-template-columns: 1fr; }
+      .sources .source-groups { grid-template-columns: 1fr; }
       .sources-footer { align-items: flex-start; flex-direction: column; gap: .4rem; padding-inline: 7vw; }
       .sources { width: 100%; }
     }
@@ -298,7 +299,7 @@
         <a href="#divided-we-stand">Headlines</a>
         <a href="#quote-journey">Malcolm’s words</a>
         <a href="#today">The numbers</a>
-        <a href="#stories">Photo stories</a>
+        <a href="#stories">Vignettes</a>
         <a href="#unity">TO UNITE</a>
       </nav>
     </div>
@@ -422,8 +423,8 @@
           </li>
         </ol>
         <aside class="journey-media-quote">
-          <blockquote>“If you're not careful, the newspapers will have you hating the people who are being oppressed, and loving the people who are doing the oppressing.”</blockquote>
-          <cite>Malcolm X, “At the Audubon,” Dec. 13, 1964 · <em>Malcolm X Speaks</em>, p. 93</cite>
+          <blockquote>“If you aren’t careful, the newspapers will have you hating the people who are being oppressed and loving the people who are doing the oppressing.”</blockquote>
+          <cite>Malcolm X, “At the Audubon,” Dec. 13, 1964 · <em>Malcolm X Speaks</em>, p. 93 · <a href="https://www.solidaritylibrary.com/uploads/8/5/0/4/8504962/malcolm_x_speaks.pdf#page=49" target="_blank" rel="noopener noreferrer">Read the passage</a></cite>
         </aside>
       </div>
     </section>
@@ -467,7 +468,7 @@
       </section>
     </section>
 
-    <section class="section stories" id="stories" aria-label="Photo stories">
+    <section class="section stories" id="stories" aria-label="Vignettes">
       <article class="story-feature" id="story-01" aria-labelledby="story-01-title">
         <div class="story-video">
           <iframe src="https://www.youtube-nocookie.com/embed/BsYWD2EqavQ?rel=0" title="The Hate That Hate Produced (1959) — Malcolm X's first television appearance" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -598,25 +599,43 @@
   <div class="sources-footer">
   <details class="sources">
     <summary>Sources</summary>
-    <ul>
-      <li>Ossie Davis, eulogy at Malcolm X’s funeral, Feb. 27, 1965 · <a href="https://www.malcolmx.com/eulogy/" target="_blank" rel="noopener noreferrer">Official Malcolm X website</a>.</li>
-      <li>Malcolm X, <em>The Autobiography of Malcolm X</em>, “1965” chapter, pp. 383–385 (including his reflection, “I regret that I told her that”), and pp. 422, 435, and 439–440.</li>
-      <li>Malcolm X, conversation with Gordon Parks shortly before his assassination, quoted in Alex Haley’s epilogue to <em>The Autobiography of Malcolm X</em> · <a href="https://alexhaley.com/2018/08/06/the-autobiography-of-malcolm-x-epilogue/" target="_blank" rel="noopener noreferrer">Read the epilogue</a>. Parks also recounts the conversation in “The Death of Malcolm X,” in <em>Born Black</em>.</li>
-      <li>Malcolm X, “At the Audubon,” Dec. 13, 1964, in <em>Malcolm X Speaks: Selected Speeches and Statements</em>, ed. George Breitman (1965), p. 93 · <a href="https://malcolmxfiles.blogspot.com/2013/07/at-audubon-ballroom-dec-13-1964.html" target="_blank" rel="noopener noreferrer">speech transcript</a>.</li>
-      <li>Malcolm X, “Racism: The Cancer That Is Destroying America,” <em>Egyptian Gazette</em>, Aug. 25, 1964 (source of the “We need more light” quotation on the image in Photo Story 02) · <a href="https://cryptostream.tech/audio/EDU_Malcolm_X_Complete_7GB/EDU_Malcolm_X_text_Malcolm_X_Collected_Speeches_Volume_2.pdf#page=155" target="_blank" rel="noopener noreferrer">Collected Speeches, Debates &amp; Interviews, vol. 2</a>.</li>
-      <li>Malcolm X, address at the OAAU founding rally, June 28, 1964, reading “Basic Aims and Objectives” · <a href="https://www.icit-digital.org/articles/malcolm-x-s-speech-at-the-oaau-founding-rally-june-28-1964" target="_blank" rel="noopener noreferrer">speech transcript</a>.</li>
-      <li>“The Hate That Hate Produced” · <a href="https://ccnmtl.columbia.edu/projects/mmt/mxp/events/5138.html" target="_blank" rel="noopener noreferrer">The Malcolm X Project at Columbia University</a> · <a href="https://cgi.pbs.org/wgbh/amex/malcolmx/timeline/timeline2.html" target="_blank" rel="noopener noreferrer">PBS timeline</a> · <a href="https://www.youtube.com/watch?v=BsYWD2EqavQ" target="_blank" rel="noopener noreferrer">documentary video</a>.</li>
-      <li>Malcolm X’s evolving views after Mecca and the founding of the OAAU · <a href="https://nmaahc.si.edu/explore/stories/malcolm-x-transformation" target="_blank" rel="noopener noreferrer">National Museum of African American History and Culture</a>.</li>
-      <li>Pew Research Center, <a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">“How Much Discrimination Do Americans Say Groups Face in the U.S.?”</a> (2025), survey of 3,589 U.S. adults.</li>
-      <li>Pew Research Center, <a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">“25 Years After 9/11, a Portrait of Muslim Americans”</a> (2026).</li>
-      <li>Abdul El-Sayed coverage · <a href="https://www.politifact.com/factchecks/2026/oct/27/donald-trump/el-sayed-muslim-brotherhood-jihadist-michigan/" target="_blank" rel="noopener noreferrer">PolitiFact fact-check</a> · <a href="https://transcripts.cnn.com/show/vjs/date/2019-09-07/segment/01" target="_blank" rel="noopener noreferrer">CNN transcript</a> · <a href="https://www.michiganpublic.org/politics-government/2026-11-04/who-won-michigan-us-senate-race" target="_blank" rel="noopener noreferrer">Michigan Public on his 2026 Senate win</a>.</li>
-      <li>Zohran Mamdani coverage · <a href="https://apnews.com/article/5a97a06b91dd80f59a469de8106d7cb6" target="_blank" rel="noopener noreferrer">AP on federal watchdog findings</a> · <a href="https://apnews.com/article/d01345fb01e610214431a48b222e6294" target="_blank" rel="noopener noreferrer">AP on anti-Muslim rhetoric</a> · <a href="https://www.ap.org/news-highlights/spotlights/2025/photos-of-zohran-mamdani-and-his-supporters-as-they-celebrate-his-election-as-nycs-mayor/" target="_blank" rel="noopener noreferrer">AP election-night photo gallery</a>.</li>
-      <li>Jie Cai “Jacky” Liang reporting · <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian on backlash and racial blame</a> · <a href="https://apnews.com/article/938481103c649846969bd1b281ade301" target="_blank" rel="noopener noreferrer">AP on the case</a> · <a href="https://www.washingtonpost.com/nation/2026/12/12/fundraiser-jacky-liangs-family-surpasses-12m-breaking-2026-records/" target="_blank" rel="noopener noreferrer">The Washington Post on the fundraiser</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/national-protests-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian on planned rallies</a>.</li>
-      <li>Asian and Black civil-rights groups, <a href="https://www.naacpldf.org/wp-content/uploads/Joint-Statement-_Unity_Liang.pdf" target="_blank" rel="noopener noreferrer">joint statement on Liang’s killing</a> (Dec. 9, 2026).</li>
-      <li>Milwaukee Islamic Dawah Center shooting and community response · <a href="https://apnews.com/article/c70eb31dc2cce60b7fd6b643e28bf66c" target="_blank" rel="noopener noreferrer">AP on the attack</a> · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">AP on Dawud Alston and Will Perry</a> · <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">WISN on the interfaith gathering</a> · <a href="https://milwaukeesynod.org/islamic-dawah-center/" target="_blank" rel="noopener noreferrer">Bishop Paul Erickson’s pastoral message</a> · <a href="https://www.wpr.org/religion/islam/milwaukee-mosque-shooting-hateful-rhetoric-david-alston" target="_blank" rel="noopener noreferrer">Wisconsin Public Radio on the community response</a> · <a href="https://city.milwaukee.gov/ImageLibrary/Groups/ccCouncil/News/2026/District-01/Standing-against-hate-and-violence-joint-statement.pdf" target="_blank" rel="noopener noreferrer">Milwaukee Common Council statement</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer">The Guardian report</a> · <a href="https://www.nytimes.com/2026/12/13/us/milwaukee-mosque-shooting-vigil.html" target="_blank" rel="noopener noreferrer">New York Times vigil coverage</a>.</li>
-      <li>Imam Mohamed Camara’s remarks at the Milwaukee Islamic Dawah Center · <a href="https://abcnews.com/US/milwaukee-muslim-community-honors-21-year-volunteer-security/story?id=138876098" target="_blank" rel="noopener noreferrer">ABC News report</a>.</li>
-      <li>Victor Wembanyama’s Eid al-Adha outfit · <a href="https://www.expressnews.com/sports/spurs/article/wemby-wears-arabic-thobe-honor-islamic-holiday-eid-22282618.php" target="_blank" rel="noopener noreferrer">San Antonio Express-News</a>.</li>
-    </ul>
+    <div class="source-groups">
+      <section class="source-group" aria-labelledby="source-malcolm">
+        <h3 id="source-malcolm">Malcolm X: words and history</h3>
+        <ul>
+          <li>Malcolm X, <em>The Autobiography of Malcolm X</em>, as told to Alex Haley: “1965” chapter, pp. 383–385; quote journey, pp. 422, 435, and 439–440.</li>
+          <li>“If you aren’t careful…” · “At the Audubon,” Dec. 13, 1964, in <em>Malcolm X Speaks</em>, ed. George Breitman, p. 93 · <a href="https://www.solidaritylibrary.com/uploads/8/5/0/4/8504962/malcolm_x_speaks.pdf#page=49" target="_blank" rel="noopener noreferrer">Accessible text of the passage</a>.</li>
+          <li>Malcolm X, “Letter from Mecca,” Apr. 20, 1964, reproduced from the <em>Autobiography</em> · <a href="https://students.washington.edu/msauw/muslimswers/letterFromMecca.html" target="_blank" rel="noopener noreferrer">Read the letter</a>.</li>
+          <li>Malcolm X in conversation with Gordon Parks, quoted in Alex Haley’s epilogue to the <em>Autobiography</em> · <a href="https://alexhaley.com/2018/08/06/the-autobiography-of-malcolm-x-epilogue/" target="_blank" rel="noopener noreferrer">Read the epilogue</a>.</li>
+          <li>Malcolm X, “Racism: The Cancer That Is Destroying America,” <em>Egyptian Gazette</em>, Aug. 25, 1964; source of the “We need more light” image quote · <a href="https://cryptostream.tech/audio/EDU_Malcolm_X_Complete_7GB/EDU_Malcolm_X_text_Malcolm_X_Collected_Speeches_Volume_2.pdf#page=155" target="_blank" rel="noopener noreferrer">Collected speeches, vol. 2</a>.</li>
+          <li>Ossie Davis, eulogy at Malcolm X’s funeral, Feb. 27, 1965 · <a href="https://www.malcolmx.com/eulogy/" target="_blank" rel="noopener noreferrer">Official Malcolm X website</a>.</li>
+          <li>“The Hate That Hate Produced” and its reception · <a href="https://ccnmtl.columbia.edu/projects/mmt/mxp/events/5138.html" target="_blank" rel="noopener noreferrer">Columbia’s Malcolm X Project</a> · <a href="https://cgi.pbs.org/wgbh/amex/malcolmx/timeline/timeline2.html" target="_blank" rel="noopener noreferrer">PBS timeline</a> · <a href="https://www.youtube.com/watch?v=BsYWD2EqavQ" target="_blank" rel="noopener noreferrer">Documentary video</a>.</li>
+          <li>Malcolm X’s changing views after Mecca and his organizing work · <a href="https://nmaahc.si.edu/explore/stories/malcolm-x-transformation" target="_blank" rel="noopener noreferrer">National Museum of African American History and Culture</a> · <a href="https://www.icit-digital.org/articles/malcolm-x-s-speech-at-the-oaau-founding-rally-june-28-1964" target="_blank" rel="noopener noreferrer">OAAU founding rally speech</a>.</li>
+        </ul>
+      </section>
+      <section class="source-group" aria-labelledby="source-data">
+        <h3 id="source-data">Public opinion</h3>
+        <ul>
+          <li>Pew Research Center, <a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">“How Much Discrimination Do Americans Say Groups Face in the U.S.?”</a> (2025), survey of 3,589 U.S. adults.</li>
+          <li>Pew Research Center, <a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">“25 Years After 9/11, a Portrait of Muslim Americans”</a> (2026), source of the media portrayal statistic.</li>
+        </ul>
+      </section>
+      <section class="source-group" aria-labelledby="source-headlines">
+        <h3 id="source-headlines">Current headlines and framing</h3>
+        <ul>
+          <li>Abdul El-Sayed: <a href="https://www.politifact.com/factchecks/2026/oct/27/donald-trump/el-sayed-muslim-brotherhood-jihadist-michigan/" target="_blank" rel="noopener noreferrer">PolitiFact on Trump’s claim</a> · <a href="https://transcripts.cnn.com/show/vjs/date/2019-09-07/segment/01" target="_blank" rel="noopener noreferrer">CNN interview transcript</a> · <a href="https://www.michiganpublic.org/politics-government/2026-11-04/who-won-michigan-us-senate-race" target="_blank" rel="noopener noreferrer">Michigan Public on his Senate win</a>.</li>
+          <li>Zohran Mamdani: <a href="https://apnews.com/article/5a97a06b91dd80f59a469de8106d7cb6" target="_blank" rel="noopener noreferrer">AP on federal watchdog findings</a> · <a href="https://apnews.com/article/d01345fb01e610214431a48b222e6294" target="_blank" rel="noopener noreferrer">AP on anti-Muslim rhetoric</a> · <a href="https://www.ap.org/news-highlights/spotlights/2025/photos-of-zohran-mamdani-and-his-supporters-as-they-celebrate-his-election-as-nycs-mayor/" target="_blank" rel="noopener noreferrer">AP election-night photo gallery</a>.</li>
+          <li>Jie Cai “Jacky” Liang: <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian on backlash and racial blame</a> · <a href="https://apnews.com/article/938481103c649846969bd1b281ade301" target="_blank" rel="noopener noreferrer">AP on the case</a> · <a href="https://www.washingtonpost.com/nation/2026/12/12/fundraiser-jacky-liangs-family-surpasses-12m-breaking-2026-records/" target="_blank" rel="noopener noreferrer">The Washington Post on the fundraiser</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/national-protests-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian on planned rallies</a>.</li>
+        </ul>
+      </section>
+      <section class="source-group" aria-labelledby="source-solidarity">
+        <h3 id="source-solidarity">Solidarity and community response</h3>
+        <ul>
+          <li>Milwaukee Islamic Dawah Center attack and community response: <a href="https://apnews.com/article/c70eb31dc2cce60b7fd6b643e28bf66c" target="_blank" rel="noopener noreferrer">AP on the attack</a> · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">AP on Dawud Alston and Will Perry</a> · <a href="https://abcnews.com/US/milwaukee-muslim-community-honors-21-year-volunteer-security/story?id=138876098" target="_blank" rel="noopener noreferrer">ABC News on Imam Mohamed Camara’s remarks</a> · <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">WISN on the interfaith gathering</a> · <a href="https://milwaukeesynod.org/islamic-dawah-center/" target="_blank" rel="noopener noreferrer">Bishop Paul Erickson’s pastoral message</a> · <a href="https://www.wpr.org/religion/islam/milwaukee-mosque-shooting-hateful-rhetoric-david-alston" target="_blank" rel="noopener noreferrer">Wisconsin Public Radio on community response</a> · <a href="https://city.milwaukee.gov/ImageLibrary/Groups/ccCouncil/News/2026/District-01/Standing-against-hate-and-violence-joint-statement.pdf" target="_blank" rel="noopener noreferrer">Milwaukee Common Council statement</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer">The Guardian report</a>.</li>
+          <li>Victor Wembanyama wearing a thobe for Eid al-Adha · <a href="https://www.expressnews.com/sports/spurs/article/wemby-wears-arabic-thobe-honor-islamic-holiday-eid-22282618.php" target="_blank" rel="noopener noreferrer">San Antonio Express-News</a>.</li>
+        </ul>
+      </section>
+    </div>
   </details>
   <a class="back-to-beginning" href="#top">Back to the beginning ↑</a>
   </div>
