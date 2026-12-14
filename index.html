@@ -92,16 +92,22 @@
 
     .divided-intro { padding: clamp(1.6rem, 3vw, 3rem) 7vw clamp(3.5rem, 7vw, 7rem); background: var(--paper-dark); border-bottom: 1px solid var(--line); }
     .divided-inner { max-width: 1320px; margin: 0 auto; }
-    .divided-header { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(18rem, .92fr); align-items: center; gap: clamp(1.4rem, 4vw, 4rem); margin-bottom: 3rem; }
+    .divided-header { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(18rem, .92fr); align-items: center; gap: clamp(1.4rem, 4vw, 4rem); margin-bottom: 2.1rem; }
     .divided-copy { max-width: 46rem; }
     .divided-title { max-width: 9ch; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.8rem, 8.5vw, 8.6rem); font-weight: 400; letter-spacing: -.075em; line-height: .82; }
     .divided-title span { display: block; color: var(--red); }
     .divided-lead { margin-top: 1.35rem; }
     .divided-question { max-width: 38rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1.35; }
-    .divided-intro-copy { max-width: 42rem; margin: 1.1rem 0 0; color: #4e4943; font-size: .94rem; line-height: 1.7; }
-    .divided-visual { min-width: 0; margin: 0; padding: .55rem; background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
-    .divided-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--ink); }
-    .divided-visual figcaption { padding: .5rem .2rem .1rem; color: rgba(245,241,233,.78); font-size: .62rem; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
+    .divided-visual { min-width: 0; margin: 0; }
+    .film-collage { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.16; background: #171615; box-shadow: 10px 10px 0 var(--red); }
+    .film-collage::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(12,11,10,.18), transparent 60%), linear-gradient(0deg, rgba(12,11,10,.42), transparent 35%); content: ""; pointer-events: none; }
+    .film-clip { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .malcolm-cutout { position: absolute; z-index: 2; right: -5%; bottom: -8%; height: 112%; width: auto; max-width: 74%; object-fit: contain; object-position: bottom right; filter: drop-shadow(-9px 0 20px rgba(12,11,10,.42)); pointer-events: none; }
+    .divided-visual figcaption { margin-top: .85rem; color: var(--muted); font-size: .62rem; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
+    .divided-visual figcaption a { text-decoration-color: var(--red); text-underline-offset: .2em; }
+    .news-intro { display: flex; align-items: center; gap: 1rem; margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .news-intro::before { flex: 0 0 3rem; height: 3px; background: var(--red); content: ""; }
+    .news-intro p { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: -.035em; line-height: 1.12; }
     .headline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .headline-card { min-width: 0; overflow: hidden; color: var(--paper); background: var(--ink); box-shadow: 0 12px 30px rgba(23,22,21,.1); }
     .headline-visual { position: relative; height: clamp(13rem, 23vw, 18rem); overflow: hidden; background: #302c29; }
@@ -120,7 +126,7 @@
     .headline-links a { color: var(--paper); font-size: .7rem; font-weight: 800; text-decoration-color: var(--red); text-underline-offset: .25em; }
     .headline-links a:hover { color: #fff; text-decoration-color: #fff; }
     .divided-bridge { margin: clamp(2rem, 5vw, 4rem) auto 0; padding: clamp(1.3rem, 3vw, 2.3rem); border-left: 5px solid var(--red); background: var(--paper); }
-    .divided-bridge p { max-width: 55rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.45; }
+    .divided-bridge p { max-width: 55rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.3; }
     .divided-bridge a { display: inline-block; margin-top: 1rem; color: var(--ink); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-decoration-color: var(--red); text-underline-offset: .3em; text-transform: uppercase; }
 
     .stories { background: var(--paper-dark); }
@@ -202,6 +208,10 @@
       .gallery-controls { gap: .4rem; }
       .gallery-controls button { padding-inline: .5rem; font-size: .62rem; }
       .divided-title { font-size: clamp(3.3rem, 14vw, 5.8rem); }
+      .film-collage { aspect-ratio: 1 / 1; }
+      .malcolm-cutout { right: -7%; bottom: -7%; height: 108%; max-width: 78%; }
+      .news-intro { gap: .75rem; }
+      .news-intro::before { flex-basis: 1.8rem; }
       .headline-grid { grid-template-columns: 1fr; }
       .headline-visual { height: min(58vw, 18rem); }
       .headline-body { min-height: 0; }
@@ -250,15 +260,26 @@
             <h1 class="divided-title" id="divided-title">DIVIDED <span>WE STAND</span></h1>
             <div class="divided-lead">
               <p class="divided-question">What can Malcolm X teach us today about division, misrepresentation, and the importance of unity?</p>
-              <p class="divided-intro-copy">A headline can describe an event—and it can also label a person, turn grief into a political weapon, or make a whole community seem suspect. These recent stories ask us to slow down and notice what is confirmed, what is repeated, and what gets left out.</p>
             </div>
           </div>
           <figure class="divided-visual">
-            <img src="malcolmphoto4.png" alt="Malcolm X beside his words about light, understanding, love, patience, and unity.">
-            <figcaption>Malcolm X on light and unity</figcaption>
+            <div class="film-collage">
+              <iframe
+                class="film-clip"
+                data-film-frame
+                data-autoplay-src="https://fast.wistia.net/embed/iframe/6m3gqpq4a1?dnt=1&amp;autoPlay=muted&amp;endVideoBehavior=loop&amp;controlsVisibleOnLoad=true&amp;playbar=true&amp;fitStrategy=cover&amp;playerColor=b32632"
+                src="https://fast.wistia.net/embed/iframe/6m3gqpq4a1?dnt=1&amp;endVideoBehavior=loop&amp;controlsVisibleOnLoad=true&amp;playbar=true&amp;fitStrategy=cover&amp;playerColor=b32632"
+                title="Opening clip from Spike Lee’s Malcolm X, hosted by Critical Media Project"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="eager"></iframe>
+              <img class="malcolm-cutout" src="malcolm-back-cutout.png" alt="" aria-hidden="true">
+            </div>
+            <figcaption><a href="https://criticalmediaproject.org/malcolm-x-film-opening/" target="_blank" rel="noopener noreferrer">Film opening · Critical Media Project</a></figcaption>
           </figure>
         </header>
 
+        <div class="news-intro"><p>The division we see today...</p></div>
         <div class="headline-grid" aria-label="Recent stories about framing and division">
           <article class="headline-card">
             <figure class="headline-visual">
@@ -333,7 +354,7 @@
         </div>
 
         <div class="divided-bridge">
-          <p>Another violent headline can make division feel inevitable. Malcolm X’s life gives us a way to ask how these stories are framed, what they leave out, and what unity might require.</p>
+          <p>...is not dissimilar to the division we saw back then.</p>
           <a href="#top">Move into Malcolm’s story ↓</a>
         </div>
       </div>
@@ -527,6 +548,10 @@
 
     const quoteTrack = document.querySelector(".quote-track");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const filmFrame = document.querySelector("[data-film-frame]");
+    if (filmFrame && !prefersReducedMotion && filmFrame.dataset.autoplaySrc) {
+      filmFrame.src = filmFrame.dataset.autoplaySrc;
+    }
     if (quoteTrack && !prefersReducedMotion) {
       let offset = 0;
       let previousTime = 0;
