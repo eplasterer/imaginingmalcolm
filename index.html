@@ -110,6 +110,7 @@
     .headline-card { min-width: 0; overflow: hidden; color: var(--paper); background: var(--ink); box-shadow: 0 12px 30px rgba(23,22,21,.1); }
     .headline-visual { position: relative; height: clamp(13rem, 23vw, 18rem); overflow: hidden; background: #302c29; }
     .headline-visual img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.82); }
+    .headline-card:first-child .headline-visual img { object-position: center 68%; }
     .headline-credit { position: absolute; right: 0; bottom: 0; max-width: 100%; padding: .35rem .55rem; color: var(--paper); background: rgba(23,22,21,.82); font-size: .58rem; line-height: 1.35; }
     .headline-poster { display: flex; height: 100%; min-height: inherit; flex-direction: column; justify-content: space-between; padding: clamp(1.2rem, 3vw, 2.2rem); color: var(--paper); background: var(--red); }
     .headline-poster span { font-size: .63rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
@@ -126,6 +127,7 @@
     .divided-bridge { margin: clamp(2rem, 5vw, 4rem) auto 0; padding: clamp(1.3rem, 3vw, 2.3rem); border-left: 5px solid var(--red); background: var(--paper); }
     .divided-bridge p { max-width: 55rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.3; }
     .divided-bridge a { display: inline-block; margin-top: 1rem; color: var(--ink); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-decoration-color: var(--red); text-underline-offset: .3em; text-transform: uppercase; }
+    .news-outro { margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--line); border-bottom: 0; }
 
     .stories { background: var(--paper-dark); }
     .malcolm-quote-divider { padding: clamp(3.5rem, 8vw, 6rem) 9vw; color: var(--paper); background: var(--ink); text-align: center; }
@@ -156,7 +158,9 @@
     .pew-section h2 { max-width: 18ch; }
     .pew-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
     .pew-card { min-height: 250px; padding: clamp(1.3rem, 2.5vw, 2rem); border-top: 4px solid var(--red); background: var(--paper); box-shadow: 0 8px 22px rgba(23,22,21,.08); }
+    .pew-kicker { margin: 0 0 .75rem !important; color: var(--muted) !important; font-size: .62rem !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .pew-value { display: block; margin-bottom: .8rem; color: var(--red); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.4rem, 6vw, 5.6rem); letter-spacing: -.07em; line-height: .9; }
+    .pew-value.is-comparison { font-size: clamp(2.3rem, 4.3vw, 3.8rem); }
     .pew-card p { margin: 0; color: #34312d; font-size: .98rem; line-height: 1.55; }
     .pew-card .pew-source { margin-top: 1.1rem; color: var(--muted); font-size: .67rem; line-height: 1.5; }
     .pew-card a { font-weight: 700; text-underline-offset: .2em; }
@@ -178,6 +182,14 @@
     .unity-idea { padding-top: .9rem; border-top: 3px solid var(--red); }
     .unity-idea h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; font-weight: 400; }
     .unity-idea p { margin: .55rem 0 0; color: var(--muted); font-size: .87rem; line-height: 1.6; }
+    .unity-response-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 1320px; margin: 3.5rem auto 0; }
+    .unity-response { padding: clamp(1.4rem, 3vw, 2.3rem); border-top: 4px solid var(--red); background: var(--paper-dark); }
+    .unity-response .section-index { margin-top: 0; }
+    .unity-response h3 { max-width: 22ch; margin: .7rem 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+    .unity-response p:not(.section-index) { color: #45413c; font-size: .93rem; line-height: 1.7; }
+    .unity-response blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 3px solid var(--red); font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; line-height: 1.45; }
+    .unity-response cite { display: block; margin-top: .45rem; color: var(--muted); font-family: Arial, Helvetica, sans-serif; font-size: .68rem; font-style: normal; }
+    .unity-response a { color: var(--ink); font-size: .72rem; font-weight: 800; text-decoration-color: var(--red); text-underline-offset: .25em; }
     .story-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
     .story-feature-image { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
     .story-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -209,6 +221,7 @@
       .pew-card { min-height: 0; }
       .story-feature, .unity-feature { grid-template-columns: 1fr; }
       .unity-image-frame { justify-self: center; }
+      .unity-response-grid { grid-template-columns: 1fr; }
       .unity-ideas { grid-template-columns: 1fr; gap: 1rem; }
       .story-kicker { margin-bottom: 1rem; }
     }
@@ -297,7 +310,7 @@
             <div class="headline-body">
               <p class="headline-kicker">01 / Michigan · The label</p>
               <h2>When a political claim paints a person as a threat</h2>
-              <p>At a Michigan rally, Trump called Abdul El-Sayed a “jihadist Muslim Brotherhood member.” PolitiFact found no evidence for the accusation: El-Sayed had never advocated violence to promote Islam and was not a member of the Muslim Brotherhood. It rated the claim “Pants on Fire.”</p>
+              <p>At a Michigan rally, Trump called Abdul El-Sayed a “jihadist Muslim Brotherhood member.” PolitiFact found no evidence for the accusation: El-Sayed had never advocated violence to promote Islam and was not a member of the Muslim Brotherhood.</p>
               <blockquote class="headline-quote">“Go back to your country.”<cite>In a 2019 CNN interview, Michigan-born El-Sayed said he had heard those words repeatedly.</cite></blockquote>
               <div class="headline-links">
                 <a href="https://www.politifact.com/factchecks/2026/oct/27/donald-trump/el-sayed-muslim-brotherhood-jihadist-michigan/" target="_blank" rel="noopener noreferrer">Read the fact-check</a>
@@ -328,13 +341,13 @@
 
           <article class="headline-card">
             <figure class="headline-visual">
-              <img src="https://i.guim.co.uk/img/media/7a4308956d032abfae58432de00b889a65dc6982/310_0_4216_3373/master/4216.jpg?crop=none&amp;dpr=1&amp;s=none&amp;width=900" alt="A rally outside a Brooklyn courthouse seeking justice for Jacky Jie Cai Liang." loading="lazy">
+              <img src="https://i.guim.co.uk/img/media/7a4308956d032abfae58432de00b889a65dc6982/310_0_4216_3373/master/4216.jpg?crop=none&amp;dpr=1&amp;s=none&amp;width=900" alt="A rally outside a Brooklyn courthouse seeking justice for Jie Cai “Jacky” Liang." loading="lazy">
               <figcaption class="headline-credit">Selçuk Acar/Anadolu/Getty Images via The Guardian · December 2026</figcaption>
             </figure>
             <div class="headline-body">
               <p class="headline-kicker">03 / Brooklyn · Grief and backlash</p>
               <h2>When a tragedy becomes a racial blame game</h2>
-              <p>After Jacky Jie Cai Liang’s killing, The Guardian reported that some commentators used the tragedy to stoke racial fears and spread misleading claims about crime. The article also noted that officials had not commented on the assailants’ race.</p>
+              <p>After Jie Cai “Jacky” Liang’s killing, The Guardian reported that some commentators used the tragedy to stoke racial fears and spread misleading claims about crime. The article also noted that officials had not commented on the assailants’ race.</p>
               <blockquote class="headline-quote">“Right-wing commentators have rushed to use this tragedy to divide Black and Asian workers.”<cite>New York City Party for Socialism and Liberation, quoted by The Guardian.</cite></blockquote>
               <div class="headline-links">
                 <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">Read The Guardian’s report</a>
@@ -442,9 +455,8 @@
         <div class="story-feature-copy">
           <p class="story-kicker">Photo 01 · Media framing</p>
           <h3 id="story-01-title">What this frame asks us to see</h3>
-          <p>While this photograph shows Malcolm X on guard after threats were made against his family, it also reflects the image media coverage often placed in the foreground: a violent, militant demagogue. The photograph captures real vigilance, but by itself it can flatten a complex person and political life into a single threatening pose.</p>
-          <p>A demagogue is a political leader or speaker who wins support by tapping into people’s emotions, fears, and prejudices rather than relying on facts or reasoned arguments.</p>
-          <p>The 1959 documentary <em>The Hate That Hate Produced</em> offers another example of framing. Its introduction called the program a study of “the rise of black racism.” What did that language invite viewers to fear, and what context did it leave out?</p>
+          <p>While this photograph shows Malcolm X on guard after threats were made against his family, it also reflects a frame the press often placed in the foreground: a “violent, militant demagogue”—a demagogue being a political leader who wins support by appealing to people’s emotions, fears, and prejudices rather than reason or evidence. The photograph records a real moment of vigilance, but by itself it can flatten a complex person and political life into a single threatening pose.</p>
+          <p><em>The Hate That Hate Produced</em>, a five-part television documentary broadcast in 1959, introduced Malcolm X and the Nation of Islam to many mainstream viewers. Dramatically edited to maximize shock, it described itself as a study of “the rise of black racism.” That framing encouraged audiences to encounter Malcolm through a story of racial threat before hearing the broader context of his arguments. It helped attach him to an image of hate and militancy; at the same time, the broadcast drew new attention and growing membership to the Nation of Islam and made Malcolm a national figure. The documentary is a useful case study in how a story can amplify someone’s visibility while narrowing the terms on which the public sees them.</p>
         </div>
       </article>
       <article class="story-feature" id="story-02" aria-labelledby="story-02-title">
@@ -454,7 +466,8 @@
         <div class="story-feature-copy">
           <p class="story-kicker">Photo 02 · Unity</p>
           <h3 id="story-02-title">The significance of <span class="nowrap">“TO&nbsp;UNITE”</span> later in Malcolm’s life</h3>
-          <p>This image points to a theme in Malcolm X’s later life: the work of understanding and unity. Use this space to add the history, sources, and reflections that explain what “TO UNITE” meant in context and how it connects to your project.</p>
+          <p>Earlier in his life, while he was a leader in the Nation of Islam, Malcolm called for Black separation and self-determination in response to a society built on racial violence and exclusion. After leaving the organization in 1964 and making the pilgrimage to Mecca, his understanding of race and Islam broadened. He continued to condemn racism and defend Black self-determination, while also seeing new possibilities for people of different backgrounds to work toward shared goals.</p>
+          <p>He put that wider vision into practice by helping establish the Organization of Afro-American Unity, which sought to bring Black Americans and people of African descent across the Americas into a political coalition. His transformation does not erase his earlier beliefs; it shows how experience can change the way someone imagines solidarity. The image’s words about understanding, patience, and unity invite us to consider how people can keep their commitment to justice while building alliances.</p>
         </div>
       </article>
       <article class="story-feature" id="story-03" aria-labelledby="story-03-title">
@@ -464,7 +477,8 @@
         <div class="story-feature-copy">
           <p class="story-kicker">Photo 03 · Legacy</p>
           <h3 id="story-03-title">What his legacy can teach us</h3>
-          <p>Painted across a neighborhood wall, this portrait carries Malcolm X into the present. The mural’s message about education invites us to see his legacy as a call to learn, question injustice, and prepare the next generation. What can his words about learning and the future teach us now?</p>
+          <p>This mural places Malcolm X in a neighborhood and pairs his image with a message about education and the future. It makes his legacy feel active: learning the history, questioning injustice, and preparing the next generation are part of how a community carries a story forward.</p>
+          <p>Remembering Malcolm fully means holding the complexity of his life—the arguments he made, the changes he lived through, and the goals he continued to pursue. His legacy is not one fixed label or a single quotation. It asks us to question who gets to define a person, read public claims in context, and leave room for growth without losing sight of the struggle for dignity and human rights.</p>
         </div>
       </article>
     </section>
@@ -472,25 +486,39 @@
     <section class="section pew-section" id="today" aria-labelledby="today-title">
       <p class="section-index">Today / Pew Research Center</p>
       <h2 id="today-title">What the numbers say about bias and belonging.</h2>
-      <p class="intro-copy">These surveys show that public opinion and lived experience are not all the same. Many U.S. adults recognize discrimination against Muslims, while many Muslim respondents say media portrayals remain unfair. The figures also point to everyday solidarity alongside those experiences.</p>
+      <p class="intro-copy">Malcolm’s story brings a question into focus: how do public labels shape who is seen as a threat, and whose account is believed? Pew’s survey offers a present-day snapshot of how Americans perceive discrimination across different groups—and how sharply those perceptions can diverge. In 2025, Pew asked 3,589 U.S. adults whether each group faces at least some discrimination. These are public perceptions, not direct measures of each group’s own experience.</p>
       <div class="pew-grid">
         <article class="pew-card">
-          <span class="pew-value">74%</span>
-          <p>of U.S. adults say Muslims in the U.S. face at least some discrimination.</p>
-          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+          <p class="pew-kicker">Highest of 20 groups asked</p>
+          <span class="pew-value">82%</span>
+          <p>of U.S. adults say immigrants in the country illegally face at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/race-and-ethnicity/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
         </article>
         <article class="pew-card">
+          <p class="pew-kicker">Transgender people</p>
+          <span class="pew-value">77%</span>
+          <p>say transgender people face at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/race-and-ethnicity/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <p class="pew-kicker">Black people and Muslims</p>
+          <span class="pew-value">74%</span>
+          <p>say each of these groups faces at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/race-and-ethnicity/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <p class="pew-kicker">Democrats / Republicans</p>
+          <span class="pew-value is-comparison">94% / 54%</span>
+          <p>say Black people face at least some discrimination.</p>
+          <p class="pew-source">Pew Research Center · 2025 · U.S. adults<br><a href="https://www.pewresearch.org/race-and-ethnicity/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+        </article>
+        <article class="pew-card">
+          <p class="pew-kicker">Media portrayal today</p>
           <span class="pew-value">59%</span>
           <p>of U.S. Muslims say portrayals of Muslims in TV and movies are unfair.</p>
           <p class="pew-source">Pew Research Center · 2026 · U.S. Muslims<br><a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
         </article>
-        <article class="pew-card">
-          <span class="pew-value">34%</span>
-          <p>of U.S. Muslims say someone expressed support for them in the past year because they are Muslim.</p>
-          <p class="pew-source">Pew Research Center · 2026 · U.S. Muslims<br><a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
-        </article>
       </div>
-      <p class="pew-note">These questions were asked of different groups and measure different things, so read them as snapshots of perception and experience rather than one single measure of public opinion.</p>
     </section>
 
     <section class="section unity-section" id="unity" aria-labelledby="unity-title">
@@ -510,6 +538,26 @@
           <p>Wembanyama’s choice to wear a thobe around Eid can open a conversation about how people honor one another’s faith and culture. A single gesture does not erase division, but it can make belonging visible and invite others to learn.</p>
           <p>The broader story can include many kinds of solidarity: people listening across differences, challenging dehumanizing language, and working together toward shared goals.</p>
         </div>
+      </div>
+      <div class="unity-response-grid" aria-label="Recent examples of public solidarity">
+        <article class="unity-response">
+          <p class="section-index">Jie Cai “Jacky” Liang · Public response</p>
+          <h3>Grief answered with care and collective action</h3>
+          <p>After Liang’s death, donations to support his family topped $12 million by December 12, and rallies and memorials were planned in more than 70 cities. Asian and Black civil-rights organizations also called for empathy and justice, pushing back against efforts to turn one tragedy into a reason to blame whole communities.</p>
+          <blockquote>“This is a moment for empathy and justice.”<cite>Joint statement from Asian and Black civil-rights organizations</cite></blockquote>
+          <p><a href="https://www.washingtonpost.com/nation/2026/12/12/fundraiser-jacky-liangs-family-surpasses-12m-breaking-2026-records/" target="_blank" rel="noopener noreferrer">Fundraiser reporting · The Washington Post</a><br>
+          <a href="https://www.theguardian.com/us-news/2026/dec/12/national-protests-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">Rallies across 70+ cities · The Guardian</a><br>
+          <a href="https://www.naacpldf.org/wp-content/uploads/Joint-Statement-_Unity_Liang.pdf" target="_blank" rel="noopener noreferrer">Joint statement · NAACP Legal Defense Fund and Asian American organizations</a></p>
+        </article>
+        <article class="unity-response">
+          <p class="section-index">Dawud Alston · Milwaukee</p>
+          <h3>Neighbors and faith leaders stood with the mosque</h3>
+          <p>After Dawud Alston was killed while protecting worshippers at the Milwaukee Islamic Dawah Center, mosque leaders remembered his courage and called for stronger protection for the Muslim community. On Sunday, interfaith leaders and neighbors gathered in solidarity.</p>
+          <blockquote>“He turned toward the shooter and gave him everything he had … including his life.”<cite>Will Perry, former executive director of the Milwaukee Islamic Dawah Center</cite></blockquote>
+          <blockquote>“More unites us than divides us.”<cite>Milwaukee Common Council joint statement</cite></blockquote>
+          <p><a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">Mosque leaders remember Alston · Associated Press</a><br>
+          <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">Interfaith solidarity gathering · WISN</a></p>
+        </article>
       </div>
       <div class="unity-ideas" aria-label="Examples of everyday solidarity">
         <article class="unity-idea">
@@ -533,23 +581,27 @@
     <ul>
       <li>Ossie Davis, eulogy at Malcolm X’s funeral · <a href="https://www.malcolmx.com/eulogy/" target="_blank" rel="noopener noreferrer">Official Malcolm X website</a></li>
       <li><em>The Hate That Hate Produced</em> · <a href="https://panhandlepbs.org/wgbh/amex/malcolmx/filmmore/pt.html" target="_blank" rel="noopener noreferrer">PBS transcript</a> · <a href="https://www.youtube.com/watch?v=BsYWD2EqavQ" target="_blank" rel="noopener noreferrer">Documentary video</a></li>
+      <li><em>The Hate That Hate Produced</em> · <a href="https://ccnmtl.columbia.edu/projects/mmt/mxp/events/5138.html" target="_blank" rel="noopener noreferrer">The Malcolm X Project at Columbia University</a> · <a href="https://cgi.pbs.org/wgbh/amex/malcolmx/timeline/timeline2.html" target="_blank" rel="noopener noreferrer">PBS, Malcolm X timeline</a></li>
       <li>Malcolm X, <em>The Autobiography of Malcolm X</em>, pp. 422, 435, 440.</li>
-      <li>Pew Research Center, <a href="https://www.pewresearch.org/politics/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">“How Much Discrimination Do Americans Say Groups Face in the U.S.?”</a> (2025).</li>
+      <li>Malcolm X’s transformation and OAAU · <a href="https://nmaahc.si.edu/explore/stories/malcolm-x-transformation" target="_blank" rel="noopener noreferrer">National Museum of African American History and Culture</a>.</li>
+      <li>Pew Research Center, <a href="https://www.pewresearch.org/race-and-ethnicity/2025/05/20/how-much-discrimination-do-americans-say-groups-face-in-the-u-s/" target="_blank" rel="noopener noreferrer">“How Much Discrimination Do Americans Say Groups Face in the U.S.?”</a> (2025).</li>
       <li>Pew Research Center, <a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener noreferrer">“25 Years After 9/11, a Portrait of Muslim Americans”</a> (2026).</li>
       <li>PolitiFact, <a href="https://www.politifact.com/factchecks/2026/oct/27/donald-trump/el-sayed-muslim-brotherhood-jihadist-michigan/" target="_blank" rel="noopener noreferrer">Trump’s claim that Abdul El-Sayed is a “jihadist”</a> (2026).</li>
       <li>CNN transcript, <a href="https://transcripts.cnn.com/show/vjs/date/2019-09-07/segment/01" target="_blank" rel="noopener noreferrer">Abdul El-Sayed on being told “go back to your country”</a> (2019).</li>
       <li>Associated Press, <a href="https://apnews.com/article/5a97a06b91dd80f59a469de8106d7cb6" target="_blank" rel="noopener noreferrer">Federal watchdog findings on anti-Mamdani remarks</a> (2026).</li>
       <li>Associated Press, <a href="https://apnews.com/article/d01345fb01e610214431a48b222e6294" target="_blank" rel="noopener noreferrer">“GOP leaders give tepid pushback as anti-Muslim rhetoric in party rises”</a> (2026).</li>
-      <li>The Guardian, <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">“A political blame game has emerged after New York City subway killing of Jacky Jie Cai Liang”</a> (2026).</li>
+      <li>The Guardian, <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">“A political blame game has emerged after New York City subway killing of Jie Cai ‘Jacky’ Liang”</a> (2026).</li>
+      <li>Jie Cai “Jacky” Liang public response · <a href="https://www.washingtonpost.com/nation/2026/12/12/fundraiser-jacky-liangs-family-surpasses-12m-breaking-2026-records/" target="_blank" rel="noopener noreferrer">The Washington Post</a> · <a href="https://www.theguardian.com/us-news/2026/dec/12/national-protests-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">The Guardian</a> · <a href="https://www.naacpldf.org/wp-content/uploads/Joint-Statement-_Unity_Liang.pdf" target="_blank" rel="noopener noreferrer">joint civil-rights statement</a>.</li>
       <li>Associated Press, <a href="https://apnews.com/article/938481103c649846969bd1b281ade301" target="_blank" rel="noopener noreferrer">Indictment in the subway beating death of Liang Jie Cai</a> (2026).</li>
       <li>Associated Press, <a href="https://apnews.com/article/c70eb31dc2cce60b7fd6b643e28bf66c" target="_blank" rel="noopener noreferrer">“Attack at Milwaukee mosque caps a year of trauma and triumph for US Muslims”</a> (2026).</li>
+      <li>Milwaukee Islamic Dawah Center response · <a href="https://apnews.com/article/3eafc6c93d83aa463b01d92f7d2e2edf" target="_blank" rel="noopener noreferrer">Associated Press, mosque leaders remember Dawud Alston</a> · <a href="https://www.wisn.com/article/milwaukee-dawah-center-solidarity-rally/74689226" target="_blank" rel="noopener noreferrer">WISN, interfaith solidarity gathering</a> · <a href="https://city.milwaukee.gov/ImageLibrary/Groups/ccCouncil/News/2026/District-01/Standing-against-hate-and-violence-joint-statement.pdf" target="_blank" rel="noopener noreferrer">Milwaukee Common Council statement</a>.</li>
       <li>Arwa Mahdawi, “Robert Kraft’s attempts to silence Macklemore have backfired spectacularly” · <a href="https://www.theguardian.com/commentisfree/2026/sep/18/robert-kraft-macklemore-ed-sheeran-tour" target="_blank" rel="noopener noreferrer">The Guardian</a></li>
       <li>“Details emerge of deadly Milwaukee mosque shooting” · <a href="https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting" target="_blank" rel="noopener noreferrer">The Guardian</a></li>
       <li>“Muslims’ reaction to violence after the Milwaukee shooting” · <a href="https://www.nytimes.com/2026/12/12/us/muslims-reaction-violence-milwaukee-shooting.html" target="_blank" rel="noopener noreferrer">The New York Times</a></li>
     </ul>
   </details>
 
-  <footer><p>Imagining Malcolm · An evolving project</p><p>First website draft · <a href="#top">Back to the beginning</a></p></footer>
+  <footer><p>Imagining Malcolm · Division, media, and unity</p><p><a href="#top">Back to the beginning</a></p></footer>
   <script>
     document.querySelectorAll("[data-carousel]").forEach((carousel) => {
       const slides = [...carousel.querySelectorAll(".gallery-slide")];
