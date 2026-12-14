@@ -90,15 +90,18 @@
     .intro-copy { max-width: 38rem; margin: 1.4rem 0 0; color: #414750; font-size: 1.08rem; line-height: 1.75; }
     .intro-copy strong { color: var(--ink); }
 
-    .divided-intro { padding: clamp(3.5rem, 7vw, 7rem) 7vw; background: var(--paper-dark); border-bottom: 1px solid var(--line); }
+    .divided-intro { padding: clamp(1.6rem, 3vw, 3rem) 7vw clamp(3.5rem, 7vw, 7rem); background: var(--paper-dark); border-bottom: 1px solid var(--line); }
     .divided-inner { max-width: 1320px; margin: 0 auto; }
-    .divided-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, .72fr); align-items: end; gap: clamp(1.4rem, 4vw, 4rem); margin-bottom: 3rem; }
-    .divided-header .section-index { grid-column: 1 / -1; margin: 0; }
+    .divided-header { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(18rem, .92fr); align-items: center; gap: clamp(1.4rem, 4vw, 4rem); margin-bottom: 3rem; }
+    .divided-copy { max-width: 46rem; }
     .divided-title { max-width: 9ch; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.8rem, 8.5vw, 8.6rem); font-weight: 400; letter-spacing: -.075em; line-height: .82; }
     .divided-title span { display: block; color: var(--red); }
-    .divided-lead { align-self: end; }
-    .divided-question { max-width: 35rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1.35; }
+    .divided-lead { margin-top: 1.35rem; }
+    .divided-question { max-width: 38rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1.35; }
     .divided-intro-copy { max-width: 42rem; margin: 1.1rem 0 0; color: #4e4943; font-size: .94rem; line-height: 1.7; }
+    .divided-visual { min-width: 0; margin: 0; padding: .55rem; background: var(--ink); box-shadow: 10px 10px 0 var(--red); }
+    .divided-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--ink); }
+    .divided-visual figcaption { padding: .5rem .2rem .1rem; color: rgba(245,241,233,.78); font-size: .62rem; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
     .headline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .headline-card { min-width: 0; overflow: hidden; color: var(--paper); background: var(--ink); box-shadow: 0 12px 30px rgba(23,22,21,.1); }
     .headline-visual { position: relative; height: clamp(13rem, 23vw, 18rem); overflow: hidden; background: #302c29; }
@@ -116,7 +119,6 @@
     .headline-links { display: flex; flex-wrap: wrap; gap: .55rem 1.2rem; margin-top: auto; padding-top: 1rem; }
     .headline-links a { color: var(--paper); font-size: .7rem; font-weight: 800; text-decoration-color: var(--red); text-underline-offset: .25em; }
     .headline-links a:hover { color: #fff; text-decoration-color: #fff; }
-    .headline-question { margin: 1rem 0 0; padding: .75rem .9rem; color: var(--paper); background: rgba(245,241,233,.1); font-family: Georgia, 'Times New Roman', serif; font-size: .96rem; line-height: 1.45; }
     .divided-bridge { margin: clamp(2rem, 5vw, 4rem) auto 0; padding: clamp(1.3rem, 3vw, 2.3rem); border-left: 5px solid var(--red); background: var(--paper); }
     .divided-bridge p { max-width: 55rem; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.45; }
     .divided-bridge a { display: inline-block; margin-top: 1rem; color: var(--ink); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-decoration-color: var(--red); text-underline-offset: .3em; text-transform: uppercase; }
@@ -181,7 +183,7 @@
       .hero { grid-template-columns: 1fr; min-height: 0; padding-inline: 7vw; }
       .gallery { width: min(100%, 430px); }
       .divided-header { grid-template-columns: 1fr; align-items: start; }
-      .divided-lead { max-width: 42rem; }
+      .divided-visual { width: min(100%, 640px); }
       .pew-grid { grid-template-columns: 1fr; }
       .pew-card { min-height: 0; }
       .story-feature { grid-template-columns: 1fr; }
@@ -244,12 +246,17 @@
     <section class="divided-intro" id="divided-we-stand" aria-labelledby="divided-title">
       <div class="divided-inner">
         <header class="divided-header">
-          <p class="section-index">Now / Headlines, framing, and response</p>
-          <h1 class="divided-title" id="divided-title">DIVIDED <span>WE STAND</span></h1>
-          <div class="divided-lead">
-            <p class="divided-question">What can Malcolm X teach us today about division, misrepresentation, and the importance of unity?</p>
-            <p class="divided-intro-copy">A headline can describe an event—and it can also label a person, turn grief into a political weapon, or make a whole community seem suspect. These recent stories ask us to slow down and notice what is confirmed, what is repeated, and what gets left out.</p>
+          <div class="divided-copy">
+            <h1 class="divided-title" id="divided-title">DIVIDED <span>WE STAND</span></h1>
+            <div class="divided-lead">
+              <p class="divided-question">What can Malcolm X teach us today about division, misrepresentation, and the importance of unity?</p>
+              <p class="divided-intro-copy">A headline can describe an event—and it can also label a person, turn grief into a political weapon, or make a whole community seem suspect. These recent stories ask us to slow down and notice what is confirmed, what is repeated, and what gets left out.</p>
+            </div>
           </div>
+          <figure class="divided-visual">
+            <img src="malcolmphoto4.png" alt="Malcolm X beside his words about light, understanding, love, patience, and unity.">
+            <figcaption>Malcolm X on light and unity</figcaption>
+          </figure>
         </header>
 
         <div class="headline-grid" aria-label="Recent stories about framing and division">
@@ -261,8 +268,8 @@
             <div class="headline-body">
               <p class="headline-kicker">01 / Michigan · The label</p>
               <h2>When a political claim paints a person as a threat</h2>
-              <p>At a Michigan rally, Trump called Abdul El-Sayed a “jihadist Muslim Brotherhood member.” PolitiFact found El-Sayed had never advocated violence to promote Islam, had disavowed the group, and rated Trump’s claim “Pants on Fire.”</p>
-              <blockquote class="headline-quote">“Go back to your country.”<cite>In a 2019 CNN interview, El-Sayed said he had heard this repeatedly. It was not a Trump quote directed at him.</cite></blockquote>
+              <p>At a Michigan rally, Trump called Abdul El-Sayed a “jihadist Muslim Brotherhood member.” PolitiFact found no evidence for the accusation: El-Sayed had never advocated violence to promote Islam and was not a member of the Muslim Brotherhood. It rated the claim “Pants on Fire.”</p>
+              <blockquote class="headline-quote">“Go back to your country.”<cite>In a 2019 CNN interview, Michigan-born El-Sayed said he had heard those words repeatedly.</cite></blockquote>
               <div class="headline-links">
                 <a href="https://www.politifact.com/factchecks/2026/oct/27/donald-trump/el-sayed-muslim-brotherhood-jihadist-michigan/" target="_blank" rel="noopener noreferrer">Read the fact-check</a>
                 <a href="https://transcripts.cnn.com/show/vjs/date/2019-09-07/segment/01" target="_blank" rel="noopener noreferrer">Hear his 2019 account</a>
@@ -300,7 +307,6 @@
               <h2>When a tragedy becomes a racial blame game</h2>
               <p>After Jacky Jie Cai Liang’s killing, The Guardian reported that some commentators used the tragedy to stoke racial fears and spread misleading claims about crime. The article also noted that officials had not commented on the assailants’ race.</p>
               <blockquote class="headline-quote">“Right-wing commentators have rushed to use this tragedy to divide Black and Asian workers.”<cite>New York City Party for Socialism and Liberation, quoted by The Guardian.</cite></blockquote>
-              <p class="headline-question">A question behind “the usual suspects”: who is being asked to answer for one violent act?</p>
               <div class="headline-links">
                 <a href="https://www.theguardian.com/us-news/2026/dec/11/new-york-subway-attack-jacky-jie-cai-liang" target="_blank" rel="noopener noreferrer">Read The Guardian’s report</a>
                 <a href="https://apnews.com/article/938481103c649846969bd1b281ade301" target="_blank" rel="noopener noreferrer">Read AP on the case</a>
